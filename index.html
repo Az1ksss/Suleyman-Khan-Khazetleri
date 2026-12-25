@@ -1,0 +1,4879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аптека ШАХ — Сеть аптек в Махачкале</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --color-primary: #0F8B5D;
+  --color-primary-hover: #0B6F4A;
+  --color-primary-soft: rgba(15, 139, 93, 0.12);
+  --color-on-primary: #FFFFFF;
+
+  --color-accent: #F59E0B;
+  --color-accent-soft: rgba(245, 158, 11, 0.16);
+  --color-on-accent: #111827;
+
+  --color-bg: #F4F9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EDF4F0;
+  --color-header-bg: #FFFFFF;
+  --color-header-text: #111827;
+  --color-header-muted: #5B6B65;
+  --color-header-border: rgba(17, 24, 39, 0.1);
+
+  --color-text: #111827;
+  --color-text-muted: #5B6B65;
+  --color-border: rgba(17, 24, 39, 0.12);
+  --color-danger: #DC2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.12);
+  --color-success: #0F8B5D;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 14px 32px rgba(15, 23, 42, 0.11);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.28);
+
+  --font-main: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition: 0.18s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.has-overlay {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1240px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* ===========================
+   Кнопки
+   =========================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), opacity var(--transition);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--sm {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+.btn--lg {
+  padding: 13px 22px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--header-outline {
+  background-color: transparent;
+  color: var(--color-header-text);
+  border-color: var(--color-header-border);
+}
+
+.btn--header-outline:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.btn--danger:hover {
+  filter: brightness(0.92);
+}
+
+.btn--danger-outline {
+  background-color: transparent;
+  color: var(--color-danger);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.btn--danger-outline:hover {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+/* ===========================
+   Верхняя промо-полоса
+   =========================== */
+.promo-bar {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.promo-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.promo-bar__contacts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.promo-bar__phone {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 3px;
+}
+
+.promo-bar__sep {
+  opacity: 0.6;
+}
+
+/* ===========================
+   Шапка сайта
+   =========================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  border-bottom: 1px solid var(--color-header-border);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand__logo {
+  flex-shrink: 0;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--color-primary-soft);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-header-text);
+}
+
+.brand__subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-header-muted);
+}
+
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 520px;
+  width: 100%;
+  justify-self: center;
+}
+
+.header-search__icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-header-muted);
+  pointer-events: none;
+}
+
+.header-search__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 42px;
+  border-radius: 12px;
+  border: 1px solid var(--color-header-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.header-search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.header-search__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.header-search__clear {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.header-search__clear:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-trigger__count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-trigger__sum {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.92;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* ===========================
+   Hero-секция
+   =========================== */
+.hero {
+  padding: 34px 0 28px;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero__content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 38px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__content::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary-soft) 0%, transparent 72%);
+  top: -80px;
+  right: -70px;
+  pointer-events: none;
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(28px, 3.3vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  position: relative;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  max-width: 58ch;
+  position: relative;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-item strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.metric-item span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Правая карточка с курьерами */
+.hero-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-card__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+}
+
+.hero-card__title {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-delivery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.hero-delivery-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  color: var(--color-text);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+
+.hero-delivery-item:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.hero-delivery-item__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hero-delivery-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-delivery-item__name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-delivery-item__eta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.hero-delivery-item__price {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ===========================
+   Секции и каталог
+   =========================== */
+.section {
+  padding: 36px 0;
+}
+
+.section--tinted {
+  background-color: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-head__title {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.section-head__meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.catalog-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.discount-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.discount-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.discount-toggle input {
+  accent-color: var(--color-accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.select-control {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.select-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* Категории */
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.category-chip {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.category-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.category-chip.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* Сетка карточек */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-primary-soft);
+}
+
+.product-card.is-out-of-stock {
+  opacity: 0.72;
+}
+
+.product-card__media {
+  position: relative;
+  height: 152px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 14px;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card__media svg {
+  width: 108px;
+  height: 108px;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .product-card__media svg {
+  transform: scale(1.06);
+}
+
+.product-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.badge--discount {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.badge--rx {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.badge--stock-out {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.product-card__category {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.product-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.28;
+  cursor: pointer;
+}
+
+.product-card__title:hover {
+  color: var(--color-primary);
+}
+
+.product-card__dosage {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.product-card__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-block__current {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.price-block__old {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.qty-stepper {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.qty-stepper__btn {
+  height: 36px;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 18px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.qty-stepper__btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.qty-stepper__value {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+/* Пустое состояние */
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.empty-state__icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+  color: var(--color-text-muted);
+}
+
+/* ===========================
+   Филиалы
+   =========================== */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.branch-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.branch-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.branch-card__district {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.branch-card__badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.branch-card__address {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.branch-card__hours {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: auto;
+}
+
+/* ===========================
+   Подвал
+   =========================== */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 26px 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.site-footer__brand {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.site-footer__note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  max-width: 660px;
+}
+
+.site-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.site-footer__phone {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ===========================
+   Оверлеи и модальные окна
+   =========================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.overlay[hidden] {
+  display: none !important;
+}
+
+.overlay--drawer {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.overlay--admin {
+  padding: 18px;
+}
+
+.modal {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-modal);
+}
+
+.modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.modal__close:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.product-modal .modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.product-detail__media {
+  height: 220px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  position: relative;
+}
+
+.product-detail__media svg {
+  width: 145px;
+  height: 145px;
+}
+
+.product-detail__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.meta-pill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.product-detail__desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* ===========================
+   Корзина (Slide-over Drawer)
+   =========================== */
+.drawer {
+  width: min(500px, 100%);
+  height: 100vh;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-modal);
+  border-left: 1px solid var(--color-border);
+}
+
+.drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.drawer__subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 46px 16px;
+  color: var(--color-text-muted);
+}
+
+.cart-empty__icon {
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+}
+
+.cart-item__thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.cart-item__thumb svg {
+  width: 40px;
+  height: 40px;
+}
+
+.cart-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cart-item__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cart-item__sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mini-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.mini-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.mini-btn--del:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.cart-item__qty {
+  min-width: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cart-item__sum {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cart-item__sum strong {
+  display: block;
+  font-size: 14px;
+}
+
+.cart-item__sum s {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.drawer-section-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.delivery-options {
+  display: grid;
+  gap: 8px;
+}
+
+.delivery-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.delivery-option:hover {
+  border-color: var(--color-primary);
+}
+
+.delivery-option.is-selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.delivery-option input[type="radio"] {
+  accent-color: var(--color-primary);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.delivery-option__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--color-surface-alt);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.delivery-option.is-selected .delivery-option__icon {
+  background-color: var(--color-surface);
+}
+
+.delivery-option__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.delivery-option__name {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.delivery-option__desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.delivery-option__price {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* Формы */
+.form-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="url"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.checkout-summary {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  display: grid;
+  gap: 8px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.summary-row--saving {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.summary-row--total {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.order-success {
+  text-align: center;
+  padding: 28px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-success__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.order-success__box {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+}
+
+/* ===========================
+   Админ-панель
+   =========================== */
+.admin-shell {
+  width: min(1160px, 100%);
+  height: min(92vh, 880px);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-shell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.admin-shell__title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.admin-shell__subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.admin-shell__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 24px;
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.admin-tab:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.admin-tab.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.admin-tab__badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-shell__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-search {
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-search:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.admin-card {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.admin-card__title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  background-color: var(--color-surface);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-alt);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-prod-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--color-surface-alt);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.admin-prod-thumb svg {
+  width: 34px;
+  height: 34px;
+}
+
+.admin-prod-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.inline-num-input {
+  width: 88px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+.inline-num-input--sm {
+  width: 68px;
+}
+
+.inline-num-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.final-price-tag {
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.stock-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.stock-toggle-btn.is-off {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Темы и палитра */
+.themes-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theme-card {
+  position: relative;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  padding: 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.theme-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.theme-card.is-active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 5px;
+}
+
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+.theme-card__name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.theme-card__desc {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.theme-card__del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.color-control input[type="color"] {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.color-control__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.color-control__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.color-control__hex {
+  width: 96px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.save-theme-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.save-theme-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+/* Живой предпросмотр темы */
+.theme-preview {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 0;
+}
+
+.theme-preview__promo {
+  padding: 6px 14px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.theme-preview__header {
+  padding: 12px 14px;
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  border-bottom: 1px solid var(--color-header-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-preview__brand {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.theme-preview__body {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.theme-preview__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.theme-preview__muted {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* Заказы */
+.orders-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-tile {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.stat-tile__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.stat-tile__value {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.order-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.order-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-card__id {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.order-card__date {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.order-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 13px;
+}
+
+.order-card__items {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-alt);
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
+}
+
+.order-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Тосты */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+  border-left: 4px solid var(--color-primary);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--accent {
+  border-left-color: var(--color-accent);
+}
+
+.toast--danger {
+  border-left-color: var(--color-danger);
+}
+
+/* ===========================
+   Адаптивность
+   =========================== */
+@media (max-width: 1120px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .branches-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .themes-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto;
+  }
+  .header-search {
+    order: 3;
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .branches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .order-card__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .promo-bar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .hero__content {
+    padding: 24px 20px;
+  }
+  .hero__metrics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .product-grid,
+  .branches-grid,
+  .form-row-2,
+  .form-row-3,
+  .palette-grid,
+  .orders-stats,
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+  .header-actions .btn--header-outline span {
+    display: none;
+  }
+  .cart-trigger__sum {
+    display: none;
+  }
+  .admin-shell {
+    height: 96vh;
+  }
+  .admin-shell__header,
+  .admin-tabs,
+  .admin-shell__body {
+    padding-inline: 14px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Верхняя информационная полоса -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <div class="promo-bar__text" id="promo-text">
+        Бонусная карта «ШАХ»: оплачивайте до 50% покупки бонусами · Круглосуточные филиалы
+      </div>
+      <div class="promo-bar__contacts">
+        <span class="promo-bar__city" id="site-city">г. Махачкала</span>
+        <span class="promo-bar__sep" aria-hidden="true">•</span>
+        <a href="tel:+79171700008" class="promo-bar__phone" id="site-phone-link">+7 (917) 170-00-08</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Липкая шапка сайта -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <rect width="40" height="40" rx="12" fill="var(--color-primary)"/>
+            <path d="M12.5 14L16 17.5L20 11.5L24 17.5L27.5 14L26.2 21H13.8L12.5 14Z" fill="var(--color-accent)"/>
+            <path d="M17.5 22.5H22.5V25.5H25.5V30.5H22.5V33.5H17.5V30.5H14.5V25.5H17.5V22.5Z" fill="var(--color-on-primary)"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" id="brand-name">Аптека ШАХ</span>
+          <span class="brand__subtitle" id="brand-subtitle">Сеть аптек в Махачкале</span>
+        </span>
+      </a>
+
+      <div class="header-search">
+        <svg class="header-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="catalog-search"
+          class="header-search__input"
+          placeholder="Поиск препаратов, витаминов, средств..."
+          autocomplete="off"
+        >
+        <button type="button" id="clear-search-btn" class="header-search__clear" title="Очистить поиск" hidden>&times;</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="open-admin-btn" class="btn btn--header-outline">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+          </svg>
+          <span>Админ-панель</span>
+        </button>
+
+        <button type="button" id="open-cart-btn" class="btn btn--primary cart-trigger">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cart-button-label">Корзина</span>
+          <span class="cart-trigger__count" id="cart-count-badge">0</span>
+          <span class="cart-trigger__sum" id="cart-sum-badge" hidden>0 ₽</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__pill">
+            <span class="hero__dot"></span>
+            <span id="hero-badge-city">Махачкала</span> · 35+ филиалов · 24/7
+          </div>
+          <h1 class="hero__title" id="hero-title">
+            Быстрая доставка лекарств из аптек «ШАХ» по Махачкале
+          </h1>
+          <p class="hero__subtitle" id="hero-subtitle">
+            Проверенные препараты из более чем 35 филиалов города. Выбирайте удобного курьера — пешего, авто или срочную доставку на такси.
+          </p>
+          <div class="hero__cta">
+            <a href="#catalog" class="btn btn--primary btn--lg">Перейти к каталогу</a>
+            <a href="#branches" class="btn btn--secondary btn--lg">Наши филиалы</a>
+          </div>
+          <div class="hero__metrics">
+            <div class="metric-item">
+              <strong id="metric-products-count">14</strong>
+              <span>препаратов в витрине</span>
+            </div>
+            <div class="metric-item">
+              <strong>до 50%</strong>
+              <span>оплата бонусами</span>
+            </div>
+            <div class="metric-item">
+              <strong>от 15 мин</strong>
+              <span>экспресс-курьер</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Способы доставки">
+          <div class="hero-card__header">
+            <span class="hero-card__eyebrow">Доставка по городу</span>
+            <h2 class="hero-card__title">Выберите своего курьера</h2>
+          </div>
+          <div class="hero-delivery-list" id="hero-delivery-list"></div>
+          <button type="button" class="btn btn--secondary btn--full" id="hero-open-cart-btn">
+            Перейти к оформлению и выбору курьера
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Каталог препаратов -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-head__title" id="catalog-title">Каталог препаратов</h2>
+            <p class="section-head__meta" id="catalog-count">Показано: 0</p>
+          </div>
+
+          <div class="catalog-tools">
+            <label class="discount-toggle">
+              <input type="checkbox" id="discount-only-checkbox">
+              <span>Только со скидкой</span>
+            </label>
+
+            <select id="sort-select" class="select-control" aria-label="Сортировка товаров">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="discount-desc">Сначала выгоднее (%)</option>
+              <option value="name-asc">По названию (А–Я)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-bar" id="category-filters" role="tablist" aria-label="Категории препаратов"></div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <div class="empty-state__icon" aria-hidden="true">💊</div>
+          <h3>Препараты не найдены</h3>
+          <p>Попробуйте изменить поисковый запрос или сбросить фильтры категорий.</p>
+          <button type="button" class="btn btn--primary" id="reset-filters-btn">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Филиалы -->
+    <section class="section section--tinted" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-head__title">Филиалы сети «ШАХ» в Махачкале</h2>
+            <p class="section-head__meta">Удобный самовывоз и быстрая отправка курьеров из ближайшей аптеки</p>
+          </div>
+          <a href="tel:+79171700008" class="btn btn--secondary" id="branches-phone-btn">Справочная: +7 (917) 170-00-08</a>
+        </div>
+
+        <div class="branches-grid" id="branches-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__info">
+        <div class="site-footer__brand" id="footer-brand-name">Аптека ШАХ</div>
+        <p class="site-footer__note" id="footer-note">
+          © 2026 Сеть аптек «ШАХ», г. Махачкала. Имеются противопоказания, необходима консультация специалиста.
+        </p>
+      </div>
+      <div class="site-footer__actions">
+        <a href="tel:+79171700008" class="site-footer__phone" id="footer-phone-link">+7 (917) 170-00-08</a>
+        <button type="button" class="btn btn--secondary btn--sm" id="footer-admin-btn">Открыть админ-панель</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно быстрого просмотра препарата -->
+  <div class="overlay" id="product-modal" hidden>
+    <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <button type="button" class="modal__close" data-close-overlay="product-modal" aria-label="Закрыть">&times;</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Выдвижная панель корзины и оформления заказа -->
+  <div class="overlay overlay--drawer" id="cart-drawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+      <div class="drawer__header">
+        <div>
+          <h2 class="drawer__title" id="cart-drawer-title">Корзина и доставка</h2>
+          <p class="drawer__subtitle" id="cart-drawer-subtitle">Выберите товары и способ доставки</p>
+        </div>
+        <button type="button" class="modal__close" data-close-overlay="cart-drawer" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="drawer__body" id="cart-drawer-body">
+        <!-- Заполняется из store.js -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Полноценная Админ-панель -->
+  <div class="overlay overlay--admin" id="admin-modal" hidden>
+    <div class="admin-shell" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="admin-shell__header">
+        <div>
+          <h2 class="admin-shell__title" id="admin-modal-title">Админ-панель управления</h2>
+          <p class="admin-shell__subtitle">Товары, цены, скидки, названия, готовые и кастомные темы оформления, заказы</p>
+        </div>
+        <div class="admin-shell__header-actions">
+          <button type="button" class="btn btn--danger-outline btn--sm" id="admin-reset-all-btn">Сбросить всё по умолчанию</button>
+          <button type="button" class="modal__close" data-close-overlay="admin-modal" aria-label="Закрыть">&times;</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" aria-label="Разделы админ-панели">
+        <button type="button" class="admin-tab is-active" data-admin-tab="products">Товары и скидки</button>
+        <button type="button" class="admin-tab" data-admin-tab="theme">Темы и палитра</button>
+        <button type="button" class="admin-tab" data-admin-tab="content">Названия и тексты</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">
+          Заказы <span class="admin-tab__badge" id="admin-orders-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="admin-shell__body" id="admin-body">
+        <!-- Заполняется из admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+/* === js\data.js === */
+(function () {
+  window.ShakhApp = window.ShakhApp || {};
+
+  const DEFAULTS = {
+    siteContent: {
+      brandName: "Аптека ШАХ",
+      brandSubtitle: "Сеть аптек в Махачкале",
+      promoText: "Бонусная карта «ШАХ»: оплачивайте до 50% покупки бонусами · Круглосуточные филиалы",
+      city: "г. Махачкала",
+      phone: "+7 (917) 170-00-08",
+      heroTitle: "Быстрая доставка лекарств из аптек «ШАХ» по Махачкале",
+      heroSubtitle: "Проверенные препараты из более чем 35 филиалов города. Выбирайте удобного курьера — пешего, авто или срочную доставку на такси.",
+      catalogTitle: "Каталог препаратов",
+      cartButtonLabel: "Корзина",
+      footerNote: "© 2026 Сеть аптек «ШАХ», г. Махачкала. Имеются противопоказания, необходима консультация специалиста."
+    },
+
+    deliveryOptions: [
+      {
+        id: "foot",
+        name: "Пеший курьер",
+        eta: "40–60 мин",
+        price: 150,
+        description: "Бережная доставка по району",
+        icon: "foot",
+        requiresAddress: true
+      },
+      {
+        id: "car",
+        name: "Автокурьер",
+        eta: "25–40 мин",
+        price: 250,
+        description: "Доставка по всей Махачкале",
+        icon: "car",
+        requiresAddress: true
+      },
+      {
+        id: "taxi",
+        name: "Курьер на такси",
+        eta: "15–25 мин",
+        price: 450,
+        description: "Срочная экспресс-доставка до двери",
+        icon: "taxi",
+        requiresAddress: true
+      },
+      {
+        id: "pickup",
+        name: "Самовывоз из аптеки",
+        eta: "Готов за 15 мин",
+        price: 0,
+        description: "Забрать в выбранном филиале «ШАХ»",
+        icon: "pickup",
+        requiresAddress: false
+      }
+    ],
+
+    branches: [
+      {
+        id: "br-1",
+        address: "ул. Магомеда Ярагского, д. 77А",
+        hours: "Круглосуточно 24/7",
+        is24h: true,
+        district: "Советский р-н"
+      },
+      {
+        id: "br-2",
+        address: "пр-кт А. Акушинского, д. 52",
+        hours: "Ежедневно 08:00–22:00",
+        is24h: false,
+        district: "Кировский р-н"
+      },
+      {
+        id: "br-3",
+        address: "ул. Магомета Гаджиева, д. 212А",
+        hours: "Круглосуточно 24/7",
+        is24h: true,
+        district: "Ленинский р-н"
+      },
+      {
+        id: "br-4",
+        address: "ул. Дежнева, д. 1В",
+        hours: "Ежедневно 08:00–22:00",
+        is24h: false,
+        district: "Редукторный пос."
+      },
+      {
+        id: "br-5",
+        address: "ул. Абдулхакима Исмаилова, д. 59",
+        hours: "Ежедневно 08:00–22:00",
+        is24h: false,
+        district: "Центр"
+      }
+    ],
+
+    categories: [
+      "Обезболивающие",
+      "Простуда и грипп",
+      "Витамины и БАДы",
+      "Сердце и сосуды",
+      "ЖКТ и пищеварение",
+      "Аптечка и уход"
+    ],
+
+    forms: [
+      { id: "tablets", label: "Таблетки" },
+      { id: "capsules", label: "Капсулы" },
+      { id: "syrup", label: "Порошки / сироп" },
+      { id: "spray", label: "Спрей" },
+      { id: "drops", label: "Капли" },
+      { id: "ointment", label: "Мазь / крем" },
+      { id: "vitamins", label: "Витамины" },
+      { id: "firstaid", label: "Аптечка / уход" }
+    ],
+
+    products: [
+      {
+        id: "p-1",
+        name: "Нурофен Экспресс",
+        dosage: "200 мг, 20 капсул",
+        category: "Обезболивающие",
+        manufacturer: "Reckitt Benckiser",
+        price: 340,
+        discount: 15,
+        form: "capsules",
+        rx: false,
+        inStock: true,
+        description: "Быстродействующие капсулы с жидким ибупрофеном при головной, зубной и мышечной боли, а также повышенной температуре.",
+        imageUrl: ""
+      },
+      {
+        id: "p-2",
+        name: "ТераФлю Лимон",
+        dosage: "10 пакетиков для раствора",
+        category: "Простуда и грипп",
+        manufacturer: "Haleon",
+        price: 620,
+        discount: 20,
+        form: "syrup",
+        rx: false,
+        inStock: true,
+        description: "Комплексное средство для облегчения симптомов простуды и гриппа: озноба, заложенности носа, ломоты и жара.",
+        imageUrl: ""
+      },
+      {
+        id: "p-3",
+        name: "Ингавирин 90 мг",
+        dosage: "90 мг, 10 капсул",
+        category: "Простуда и грипп",
+        manufacturer: "Валента Фарм",
+        price: 890,
+        discount: 0,
+        form: "capsules",
+        rx: false,
+        inStock: true,
+        description: "Противовирусный препарат для лечения и профилактики гриппа и других ОРВИ у взрослых.",
+        imageUrl: ""
+      },
+      {
+        id: "p-4",
+        name: "Витамин D3 Детримакс",
+        dosage: "2000 МЕ, 60 таблеток",
+        category: "Витамины и БАДы",
+        manufacturer: "Unipharm",
+        price: 780,
+        discount: 25,
+        form: "vitamins",
+        rx: false,
+        inStock: true,
+        description: "Поддерживает иммунитет, здоровье костей и зубов, помогает восполнять дефицит витамина D.",
+        imageUrl: ""
+      },
+      {
+        id: "p-5",
+        name: "Магний B6 Форте",
+        dosage: "40 таблеток",
+        category: "Витамины и БАДы",
+        manufacturer: "Sanofi",
+        price: 950,
+        discount: 10,
+        form: "vitamins",
+        rx: false,
+        inStock: true,
+        description: "Способствует нормализации работы нервной системы, снижению утомляемости и улучшению качества сна.",
+        imageUrl: ""
+      },
+      {
+        id: "p-6",
+        name: "Кардиомагнил 75 мг",
+        dosage: "75 мг + 15,2 мг, 100 таб.",
+        category: "Сердце и сосуды",
+        manufacturer: "Нижфарм",
+        price: 390,
+        discount: 0,
+        form: "tablets",
+        rx: false,
+        inStock: true,
+        description: "Антиагрегантное средство с ацетилсалициловой кислотой и гидроксидом магния для защиты сердца и сосудов.",
+        imageUrl: ""
+      },
+      {
+        id: "p-7",
+        name: "Омез 20 мг",
+        dosage: "20 мг, 30 капсул",
+        category: "ЖКТ и пищеварение",
+        manufacturer: "Dr. Reddy's",
+        price: 260,
+        discount: 0,
+        form: "capsules",
+        rx: true,
+        inStock: true,
+        description: "Ингибитор протонной помпы для защиты слизистой желудка и снижения повышенной кислотности.",
+        imageUrl: ""
+      },
+      {
+        id: "p-8",
+        name: "Смекта Апельсин",
+        dosage: "3 г, 12 пакетиков",
+        category: "ЖКТ и пищеварение",
+        manufacturer: "Ipsen",
+        price: 310,
+        discount: 12,
+        form: "syrup",
+        rx: false,
+        inStock: true,
+        description: "Природный сорбент с приятным вкусом апельсина для бережной помощи при расстройствах пищеварения.",
+        imageUrl: ""
+      },
+      {
+        id: "p-9",
+        name: "Снуп Спрей назальный",
+        dosage: "0,1%, 15 мл",
+        category: "Простуда и грипп",
+        manufacturer: "Stada",
+        price: 195,
+        discount: 0,
+        form: "spray",
+        rx: false,
+        inStock: true,
+        description: "Сосудосуживающий спрей с морской водой: быстро снимает заложенность носа и не пересушивает слизистую.",
+        imageUrl: ""
+      },
+      {
+        id: "p-10",
+        name: "Бепантен Мазь",
+        dosage: "5%, 30 г",
+        category: "Аптечка и уход",
+        manufacturer: "Bayer",
+        price: 680,
+        discount: 0,
+        form: "ointment",
+        rx: false,
+        inStock: true,
+        description: "Заживляющая мазь с декспантенолом для сухой и раздражённой кожи, мелких ссадин и ожогов.",
+        imageUrl: ""
+      },
+      {
+        id: "p-11",
+        name: "Пенталгин",
+        dosage: "24 таблетки",
+        category: "Обезболивающие",
+        manufacturer: "Отисифарм",
+        price: 290,
+        discount: 0,
+        form: "tablets",
+        rx: false,
+        inStock: true,
+        description: "Комбинированный анальгетик и спазмолитик против боли различного происхождения.",
+        imageUrl: ""
+      },
+      {
+        id: "p-12",
+        name: "Парацетамол 500 мг",
+        dosage: "500 мг, 20 таблеток",
+        category: "Обезболивающие",
+        manufacturer: "Обновление",
+        price: 75,
+        discount: 0,
+        form: "tablets",
+        rx: false,
+        inStock: true,
+        description: "Классическое жаропонижающее и обезболивающее средство для домашней аптечки.",
+        imageUrl: ""
+      },
+      {
+        id: "p-13",
+        name: "Аквалор Софт",
+        dosage: "Душ, 125 мл",
+        category: "Простуда и грипп",
+        manufacturer: "Нижфарм",
+        price: 495,
+        discount: 10,
+        form: "spray",
+        rx: false,
+        inStock: true,
+        description: "Изотонический раствор натуральной морской воды для ежедневного мягкого промывания и увлажнения носа.",
+        imageUrl: ""
+      },
+      {
+        id: "p-14",
+        name: "Хлоргексидин + Набор пластырей",
+        dosage: "100 мл + 20 шт.",
+        category: "Аптечка и уход",
+        manufacturer: "Набор «ШАХ»",
+        price: 165,
+        discount: 0,
+        form: "firstaid",
+        rx: false,
+        inStock: true,
+        description: "Готовый антисептический набор для первой помощи дома, в автомобиле или в дороге.",
+        imageUrl: ""
+      }
+    ],
+
+    presetThemes: [
+      {
+        id: "shakh-classic",
+        name: "Шах Классик",
+        description: "Фирменный изумрудно-белый",
+        isBuiltIn: true,
+        colors: {
+          primary: "#0F8B5D",
+          accent: "#F59E0B",
+          bg: "#F4F9F6",
+          surface: "#FFFFFF",
+          headerBg: "#FFFFFF",
+          text: "#111827",
+          textMuted: "#5B6B65"
+        }
+      },
+      {
+        id: "clinical-blue",
+        name: "Клинический Синий",
+        description: "Чистая медицинская палитра",
+        isBuiltIn: true,
+        colors: {
+          primary: "#1D6FD8",
+          accent: "#0EA5E9",
+          bg: "#F3F7FC",
+          surface: "#FFFFFF",
+          headerBg: "#0F294A",
+          text: "#0F172A",
+          textMuted: "#5B6B82"
+        }
+      },
+      {
+        id: "dark-pharmacy",
+        name: "Ночная Аптека",
+        description: "Глубокая тёмная тема 24/7",
+        isBuiltIn: true,
+        colors: {
+          primary: "#10B981",
+          accent: "#F59E0B",
+          bg: "#0B1220",
+          surface: "#141E30",
+          headerBg: "#0F172A",
+          text: "#F1F5F9",
+          textMuted: "#94A3B8"
+        }
+      },
+      {
+        id: "warm-dagestan",
+        name: "Терракота и Олива",
+        description: "Тёплые природные оттенки",
+        isBuiltIn: true,
+        colors: {
+          primary: "#B8522E",
+          accent: "#2A7B5F",
+          bg: "#FAF6F1",
+          surface: "#FFFFFF",
+          headerBg: "#FFFFFF",
+          text: "#231B16",
+          textMuted: "#6E6056"
+        }
+      },
+      {
+        id: "lavender-care",
+        name: "Лавандовая Забота",
+        description: "Мягкий премиальный стиль",
+        isBuiltIn: true,
+        colors: {
+          primary: "#6D4AFF",
+          accent: "#EC4899",
+          bg: "#F7F5FF",
+          surface: "#FFFFFF",
+          headerBg: "#FFFFFF",
+          text: "#1B1633",
+          textMuted: "#686085"
+        }
+      },
+      {
+        id: "graphite-minimal",
+        name: "Минимализм Графит",
+        description: "Контрастный современный вид",
+        isBuiltIn: true,
+        colors: {
+          primary: "#18181B",
+          accent: "#E11D48",
+          bg: "#F8F8F9",
+          surface: "#FFFFFF",
+          headerBg: "#18181B",
+          text: "#111113",
+          textMuted: "#666670"
+        }
+      }
+    ],
+
+    orders: [
+      {
+        id: "SH-1001",
+        createdAt: "25.12.2026, 18:40",
+        customerName: "Расул Магомедов",
+        phone: "+7 (988) 291-45-12",
+        deliveryId: "car",
+        deliveryName: "Автокурьер",
+        deliveryEta: "25–40 мин",
+        deliveryPrice: 250,
+        address: "ул. Магомеда Ярагского, д. 45, кв. 12",
+        paymentMethod: "Картой курьеру",
+        comment: "Позвонить за 5 минут",
+        status: "В пути",
+        items: [
+          { name: "Нурофен Экспресс", qty: 1, unitPrice: 289 },
+          { name: "Витамин D3 Детримакс", qty: 1, unitPrice: 585 }
+        ],
+        subtotal: 874,
+        discountSaving: 246,
+        total: 1124
+      },
+      {
+        id: "SH-1002",
+        createdAt: "25.12.2026, 20:15",
+        customerName: "Амина Алиева",
+        phone: "+7 (928) 510-77-30",
+        deliveryId: "taxi",
+        deliveryName: "Курьер на такси",
+        deliveryEta: "15–25 мин",
+        deliveryPrice: 450,
+        address: "пр-кт Расула Гамзатова, д. 18, подъезд 2",
+        paymentMethod: "Онлайн-перевод / СБП",
+        comment: "Срочно, температура у ребёнка",
+        status: "Собирается",
+        items: [
+          { name: "ТераФлю Лимон", qty: 1, unitPrice: 496 },
+          { name: "Снуп Спрей назальный", qty: 2, unitPrice: 195 }
+        ],
+        subtotal: 886,
+        discountSaving: 124,
+        total: 1336
+      }
+    ]
+  };
+
+  function getDeliveryIconSvg(iconName) {
+    switch (iconName) {
+      case "foot":
+        return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="5" r="2"></circle><path d="M9 20l2-5 3 2v4"></path><path d="M11 10l-3 3 2 1"></path><path d="M11 10l4 2 2-1"></path><path d="M13 7l-2 8"></path></svg>';
+      case "car":
+        return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>';
+      case "taxi":
+        return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v3h-4z"></path><path d="M5 11l1.5-3.5A2 2 0 0 1 8.3 6.3h7.4a2 2 0 0 1 1.8 1.2L19 11"></path><rect x="3" y="11" width="18" height="6" rx="2"></rect><circle cx="7" cy="17.5" r="1.5"></circle><circle cx="17" cy="17.5" r="1.5"></circle></svg>';
+      default:
+        return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M12 12v5M9.5 14.5h5"></path></svg>';
+    }
+  }
+
+  function renderMedicineSvgByForm(form) {
+    switch (form) {
+      case "capsules":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="18" y="20" width="84" height="80" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<g transform="rotate(-32 56 58)">' +
+          '<rect x="26" y="44" width="60" height="26" rx="13" fill="var(--color-primary)"/>' +
+          '<path d="M56 44H73C80.18 44 86 49.82 86 57C86 64.18 80.18 70 73 70H56V44Z" fill="var(--color-accent)"/>' +
+          '<rect x="34" y="49" width="16" height="4" rx="2" fill="white" opacity="0.45"/>' +
+          '</g>' +
+          '<circle cx="84" cy="82" r="10" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="3"/>' +
+          '<path d="M84 77v10M79 82h10" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</svg>';
+      case "syrup":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="20" y="18" width="80" height="84" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<rect x="44" y="28" width="32" height="12" rx="4" fill="var(--color-accent)"/>' +
+          '<rect x="38" y="42" width="44" height="50" rx="12" fill="var(--color-primary)"/>' +
+          '<rect x="44" y="54" width="32" height="24" rx="6" fill="var(--color-surface)"/>' +
+          '<path d="M60 60v12M54 66h12" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round"/>' +
+          '</svg>';
+      case "spray":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="20" y="18" width="80" height="84" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<path d="M52 24H68V38H52V24Z" fill="var(--color-accent)"/>' +
+          '<path d="M74 26L86 22M74 31L88 31M74 36L86 40" stroke="var(--color-accent)" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<rect x="40" y="44" width="40" height="48" rx="10" fill="var(--color-primary)"/>' +
+          '<rect x="46" y="55" width="28" height="26" rx="5" fill="var(--color-surface)"/>' +
+          '<path d="M60 61v14M53 68h14" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round"/>' +
+          '</svg>';
+      case "ointment":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="18" y="20" width="84" height="80" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<g transform="rotate(-18 60 62)">' +
+          '<rect x="24" y="46" width="60" height="28" rx="8" fill="var(--color-primary)"/>' +
+          '<rect x="84" y="52" width="14" height="16" rx="3" fill="var(--color-accent)"/>' +
+          '<rect x="34" y="52" width="38" height="16" rx="4" fill="var(--color-surface)"/>' +
+          '<path d="M53 55v10M48 60h10" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>' +
+          '</svg>';
+      case "vitamins":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="18" y="18" width="84" height="84" rx="18" fill="var(--color-accent-soft)"/>' +
+          '<rect x="42" y="28" width="36" height="12" rx="4" fill="var(--color-primary)"/>' +
+          '<rect x="36" y="40" width="48" height="50" rx="12" fill="var(--color-accent)"/>' +
+          '<rect x="43" y="52" width="34" height="26" rx="6" fill="var(--color-surface)"/>' +
+          '<path d="M60 57L63 62.5H69L64.2 66.2L66 72L60 68.5L54 72L55.8 66.2L51 62.5H57L60 57Z" fill="var(--color-primary)"/>' +
+          '</svg>';
+      case "drops":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="18" y="18" width="84" height="84" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<path d="M60 28C60 28 84 56 84 72C84 85.25 73.25 96 60 96C46.75 96 36 85.25 36 72C36 56 60 28 60 28Z" fill="var(--color-primary)"/>' +
+          '<path d="M51 73C51 67 54 61 57 57" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.5"/>' +
+          '<circle cx="72" cy="76" r="10" fill="var(--color-accent)"/>' +
+          '</svg>';
+      case "firstaid":
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="16" y="20" width="88" height="80" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<path d="M46 38V31C46 28.8 47.8 27 50 27H70C72.2 27 74 28.8 74 31V38" stroke="var(--color-primary)" stroke-width="5"/>' +
+          '<rect x="26" y="38" width="68" height="48" rx="10" fill="var(--color-primary)"/>' +
+          '<rect x="54" y="49" width="12" height="26" rx="3" fill="var(--color-surface)"/>' +
+          '<rect x="47" y="56" width="26" height="12" rx="3" fill="var(--color-surface)"/>' +
+          '<circle cx="82" cy="48" r="5" fill="var(--color-accent)"/>' +
+          '</svg>';
+      default:
+        return '<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+          '<rect x="18" y="20" width="84" height="80" rx="18" fill="var(--color-primary-soft)"/>' +
+          '<rect x="28" y="34" width="64" height="52" rx="10" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="3"/>' +
+          '<circle cx="46" cy="50" r="8" fill="var(--color-primary)"/>' +
+          '<circle cx="74" cy="50" r="8" fill="var(--color-accent)"/>' +
+          '<circle cx="46" cy="70" r="8" fill="var(--color-accent)"/>' +
+          '<circle cx="74" cy="70" r="8" fill="var(--color-primary)"/>' +
+          '</svg>';
+    }
+  }
+
+  function renderMedicineGraphic(product) {
+    const fallbackSvg = renderMedicineSvgByForm(product.form);
+    const url = (product.imageUrl || "").trim();
+    if (!url) {
+      return fallbackSvg;
+    }
+    const safeUrl = url.replace(/"/g, "&quot;");
+    const safeName = String(product.name || "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    return '<img src="' + safeUrl + '" alt="' + safeName + '" data-fallback-form="' + (product.form || "tablets") + '">';
+  }
+
+  window.ShakhApp.DEFAULTS = DEFAULTS;
+  window.ShakhApp.getDeliveryIconSvg = getDeliveryIconSvg;
+  window.ShakhApp.renderMedicineGraphic = renderMedicineGraphic;
+  window.ShakhApp.renderMedicineSvgByForm = renderMedicineSvgByForm;
+})();
+
+
+/* === js\state.js === */
+(function () {
+  window.ShakhApp = window.ShakhApp || {};
+  const STORAGE_KEY = "shakh_apteka_state_v1";
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function clamp(num, min, max) {
+    const n = Number(num);
+    if (Number.isNaN(n)) return min;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatPrice(num) {
+    const n = Math.max(0, Math.round(Number(num) || 0));
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+  }
+
+  function getFinalPrice(product) {
+    const base = Math.max(0, Number(product.price) || 0);
+    const disc = clamp(product.discount || 0, 0, 90);
+    return Math.round(base * (1 - disc / 100));
+  }
+
+  function hexToRgb(hex) {
+    if (!hex || typeof hex !== "string") return { r: 15, g: 139, b: 93 };
+    let clean = hex.trim().replace(/^#/, "");
+    if (clean.length === 3) {
+      clean = clean.split("").map((c) => c + c).join("");
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+      return { r: 15, g: 139, b: 93 };
+    }
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  }
+
+  function normalizeHex(hex, fallback) {
+    if (!hex || typeof hex !== "string") return fallback;
+    let clean = hex.trim();
+    if (!clean.startsWith("#")) clean = "#" + clean;
+    if (/^#[0-9a-fA-F]{3}$/.test(clean)) {
+      clean = "#" + clean.slice(1).split("").map((c) => c + c).join("");
+    }
+    if (/^#[0-9a-fA-F]{6}$/.test(clean)) {
+      return clean.toUpperCase();
+    }
+    return fallback;
+  }
+
+  function getLuminance(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  function shiftColor(hex, delta) {
+    const { r, g, b } = hexToRgb(hex);
+    const nr = Math.round(clamp(r + delta, 0, 255));
+    const ng = Math.round(clamp(g + delta, 0, 255));
+    const nb = Math.round(clamp(b + delta, 0, 255));
+    return "rgb(" + nr + ", " + ng + ", " + nb + ")";
+  }
+
+  function applyThemeToDOM(colors) {
+    const defaults = window.ShakhApp.DEFAULTS.presetThemes[0].colors;
+    const c = Object.assign({}, defaults, colors || {});
+    const root = document.documentElement.style;
+
+    const pRgb = hexToRgb(c.primary);
+    const aRgb = hexToRgb(c.accent);
+    const tRgb = hexToRgb(c.text);
+
+    const pLum = getLuminance(c.primary);
+    const aLum = getLuminance(c.accent);
+    const hLum = getLuminance(c.headerBg);
+    const sLum = getLuminance(c.surface);
+
+    const onPrimary = pLum > 0.62 ? "#111827" : "#FFFFFF";
+    const onAccent = aLum > 0.62 ? "#111827" : "#FFFFFF";
+    const headerText = hLum > 0.58 ? "#111827" : "#F8FAFC";
+    const headerMuted = hLum > 0.58 ? "rgba(17, 24, 39, 0.66)" : "rgba(248, 250, 252, 0.72)";
+    const headerBorder = hLum > 0.58 ? "rgba(17, 24, 39, 0.1)" : "rgba(248, 250, 252, 0.16)";
+    const surfaceAlt = sLum > 0.5 ? shiftColor(c.surface, -11) : shiftColor(c.surface, 14);
+    const primaryHover = pLum > 0.35 ? shiftColor(c.primary, -22) : shiftColor(c.primary, 24);
+    const borderColor = sLum > 0.5
+      ? "rgba(" + tRgb.r + ", " + tRgb.g + ", " + tRgb.b + ", 0.12)"
+      : "rgba(255, 255, 255, 0.13)";
+
+    root.setProperty("--color-primary", c.primary);
+    root.setProperty("--color-primary-hover", primaryHover);
+    root.setProperty("--color-primary-soft", "rgba(" + pRgb.r + ", " + pRgb.g + ", " + pRgb.b + ", 0.14)");
+    root.setProperty("--color-on-primary", onPrimary);
+
+    root.setProperty("--color-accent", c.accent);
+    root.setProperty("--color-accent-soft", "rgba(" + aRgb.r + ", " + aRgb.g + ", " + aRgb.b + ", 0.16)");
+    root.setProperty("--color-on-accent", onAccent);
+
+    root.setProperty("--color-bg", c.bg);
+    root.setProperty("--color-surface", c.surface);
+    root.setProperty("--color-surface-alt", surfaceAlt);
+
+    root.setProperty("--color-header-bg", c.headerBg);
+    root.setProperty("--color-header-text", headerText);
+    root.setProperty("--color-header-muted", headerMuted);
+    root.setProperty("--color-header-border", headerBorder);
+
+    root.setProperty("--color-text", c.text);
+    root.setProperty("--color-text-muted", c.textMuted);
+    root.setProperty("--color-border", borderColor);
+    root.setProperty("--color-success", c.primary);
+
+    const shadowAlpha = sLum > 0.5 ? "0.06" : "0.28";
+    const shadowHoverAlpha = sLum > 0.5 ? "0.11" : "0.4";
+    root.setProperty("--shadow-card", "0 8px 24px rgba(0, 0, 0, " + shadowAlpha + ")");
+    root.setProperty("--shadow-card-hover", "0 14px 32px rgba(0, 0, 0, " + shadowHoverAlpha + ")");
+  }
+
+  function createInitialState() {
+    const D = window.ShakhApp.DEFAULTS;
+    return {
+      products: deepClone(D.products),
+      siteContent: deepClone(D.siteContent),
+      deliveryOptions: deepClone(D.deliveryOptions),
+      theme: {
+        activeThemeId: D.presetThemes[0].id,
+        colors: deepClone(D.presetThemes[0].colors),
+        customThemes: []
+      },
+      cart: [],
+      orders: deepClone(D.orders),
+      ui: {
+        search: "",
+        category: "all",
+        onlyDiscount: false,
+        sortBy: "default",
+        selectedDeliveryId: D.deliveryOptions[0].id,
+        adminTab: "products",
+        adminSearch: "",
+        editingProductId: null,
+        showProductForm: false,
+        lastCompletedOrder: null
+      }
+    };
+  }
+
+  let currentState = createInitialState();
+
+  function loadState() {
+    const base = createInitialState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        currentState = base;
+        return currentState;
+      }
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") {
+        currentState = base;
+        return currentState;
+      }
+
+      if (Array.isArray(parsed.products)) {
+        base.products = parsed.products;
+      }
+      if (parsed.siteContent && typeof parsed.siteContent === "object") {
+        base.siteContent = Object.assign({}, base.siteContent, parsed.siteContent);
+      }
+      if (Array.isArray(parsed.deliveryOptions) && parsed.deliveryOptions.length > 0) {
+        base.deliveryOptions = parsed.deliveryOptions;
+        base.ui.selectedDeliveryId = parsed.deliveryOptions[0].id;
+      }
+      if (parsed.theme && typeof parsed.theme === "object") {
+        base.theme = {
+          activeThemeId: parsed.theme.activeThemeId || base.theme.activeThemeId,
+          colors: Object.assign({}, base.theme.colors, parsed.theme.colors || {}),
+          customThemes: Array.isArray(parsed.theme.customThemes) ? parsed.theme.customThemes : []
+        };
+      }
+      if (Array.isArray(parsed.cart)) {
+        base.cart = parsed.cart;
+      }
+      if (Array.isArray(parsed.orders)) {
+        base.orders = parsed.orders;
+      }
+    } catch (err) {
+      console.warn("Не удалось прочитать состояние из localStorage:", err);
+    }
+    currentState = base;
+    return currentState;
+  }
+
+  function saveState() {
+    try {
+      const toSave = {
+        products: currentState.products,
+        siteContent: currentState.siteContent,
+        deliveryOptions: currentState.deliveryOptions,
+        theme: currentState.theme,
+        cart: currentState.cart,
+        orders: currentState.orders
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    } catch (err) {
+      console.warn("Не удалось сохранить состояние в localStorage:", err);
+    }
+  }
+
+  function resetAllDefaults() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+      console.warn("Ошибка очистки localStorage:", err);
+    }
+    currentState = createInitialState();
+    applyThemeToDOM(currentState.theme.colors);
+    return currentState;
+  }
+
+  function getState() {
+    return currentState;
+  }
+
+  function getAllThemes() {
+    return window.ShakhApp.DEFAULTS.presetThemes.concat(currentState.theme.customThemes || []);
+  }
+
+  function showToast(message, variant) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const toast = document.createElement("div");
+    toast.className = "toast" + (variant ? " toast--" + variant : "");
+    toast.textContent = message;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add("is-visible"));
+    setTimeout(() => {
+      toast.classList.remove("is-visible");
+      setTimeout(() => toast.remove(), 220);
+    }, 2600);
+  }
+
+  function bindImageFallback(root) {
+    if (!root) return;
+    root.querySelectorAll("img[data-fallback-form]").forEach((img) => {
+      img.addEventListener("error", () => {
+        const form = img.getAttribute("data-fallback-form") || "tablets";
+        img.outerHTML = window.ShakhApp.renderMedicineSvgByForm(form);
+      }, { once: true });
+    });
+  }
+
+  window.ShakhApp.State = {
+    STORAGE_KEY,
+    deepClone,
+    clamp,
+    escapeHtml,
+    formatPrice,
+    getFinalPrice,
+    normalizeHex,
+    applyThemeToDOM,
+    loadState,
+    saveState,
+    resetAllDefaults,
+    getState,
+    getAllThemes,
+    showToast,
+    bindImageFallback
+  };
+})();
+
+
+/* === js\store.js === */
+(function () {
+  window.ShakhApp = window.ShakhApp || {};
+  const State = window.ShakhApp.State;
+
+  function renderSiteContent() {
+    const s = State.getState();
+    const c = s.siteContent;
+    const telHref = "tel:" + String(c.phone || "").replace(/[^\d+]/g, "");
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    document.title = (c.brandName || "Аптека ШАХ") + " — " + (c.brandSubtitle || "Сеть аптек в Махачкале");
+    setText("promo-text", c.promoText);
+    setText("site-city", c.city);
+    setText("hero-badge-city", String(c.city || "Махачкала").replace(/^г\.\s*/i, ""));
+    setText("brand-name", c.brandName);
+    setText("brand-subtitle", c.brandSubtitle);
+    setText("hero-title", c.heroTitle);
+    setText("hero-subtitle", c.heroSubtitle);
+    setText("catalog-title", c.catalogTitle);
+    setText("cart-button-label", c.cartButtonLabel || "Корзина");
+    setText("footer-brand-name", c.brandName);
+    setText("footer-note", c.footerNote);
+    setText("metric-products-count", String(s.products.length));
+
+    const phoneLink = document.getElementById("site-phone-link");
+    if (phoneLink) {
+      phoneLink.textContent = c.phone;
+      phoneLink.setAttribute("href", telHref);
+    }
+
+    const footerPhone = document.getElementById("footer-phone-link");
+    if (footerPhone) {
+      footerPhone.textContent = c.phone;
+      footerPhone.setAttribute("href", telHref);
+    }
+
+    const branchesPhone = document.getElementById("branches-phone-btn");
+    if (branchesPhone) {
+      branchesPhone.textContent = "Справочная: " + c.phone;
+      branchesPhone.setAttribute("href", telHref);
+    }
+
+    renderHeroDelivery();
+  }
+
+  function renderHeroDelivery() {
+    const list = document.getElementById("hero-delivery-list");
+    if (!list) return;
+    const s = State.getState();
+    const esc = State.escapeHtml;
+
+    list.innerHTML = s.deliveryOptions.map((opt) => {
+      const priceText = Number(opt.price) > 0 ? State.formatPrice(opt.price) : "Бесплатно";
+      return (
+        '<button type="button" class="hero-delivery-item" data-pick-delivery="' + esc(opt.id) + '">' +
+          '<span class="hero-delivery-item__icon" aria-hidden="true">' + window.ShakhApp.getDeliveryIconSvg(opt.icon) + '</span>' +
+          '<span class="hero-delivery-item__info">' +
+            '<span class="hero-delivery-item__name">' + esc(opt.name) + '</span><br>' +
+            '<span class="hero-delivery-item__eta">' + esc(opt.eta) + ' · ' + esc(opt.description) + '</span>' +
+          '</span>' +
+          '<span class="hero-delivery-item__price">' + esc(priceText) + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    list.querySelectorAll("[data-pick-delivery]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        s.ui.selectedDeliveryId = btn.getAttribute("data-pick-delivery");
+        openCartDrawer();
+      });
+    });
+  }
+
+  function renderCategoryFilters() {
+    const bar = document.getElementById("category-filters");
+    if (!bar) return;
+    const s = State.getState();
+    const esc = State.escapeHtml;
+
+    const existingCats = new Set(window.ShakhApp.DEFAULTS.categories);
+    s.products.forEach((p) => {
+      if (p.category) existingCats.add(p.category);
+    });
+    const categories = ["all"].concat(Array.from(existingCats));
+
+    bar.innerHTML = categories.map((cat) => {
+      const active = s.ui.category === cat ? " is-active" : "";
+      const label = cat === "all" ? "Все товары" : cat;
+      return '<button type="button" class="category-chip' + active + '" data-category="' + esc(cat) + '">' + esc(label) + '</button>';
+    }).join("");
+
+    bar.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        s.ui.category = btn.getAttribute("data-category");
+        renderCategoryFilters();
+        renderCatalog();
+      });
+    });
+  }
+
+  function getFilteredProducts() {
+    const s = State.getState();
+    const query = (s.ui.search || "").trim().toLowerCase();
+
+    let items = s.products.filter((p) => {
+      if (s.ui.category !== "all" && p.category !== s.ui.category) return false;
+      if (s.ui.onlyDiscount && !(Number(p.discount) > 0)) return false;
+      if (query) {
+        const hay = (p.name + " " + p.category + " " + p.manufacturer + " " + p.dosage + " " + p.description).toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    switch (s.ui.sortBy) {
+      case "price-asc":
+        items.sort((a, b) => State.getFinalPrice(a) - State.getFinalPrice(b));
+        break;
+      case "price-desc":
+        items.sort((a, b) => State.getFinalPrice(b) - State.getFinalPrice(a));
+        break;
+      case "discount-desc":
+        items.sort((a, b) => (Number(b.discount) || 0) - (Number(a.discount) || 0));
+        break;
+      case "name-asc":
+        items.sort((a, b) => String(a.name).localeCompare(String(b.name), "ru"));
+        break;
+      default:
+        break;
+    }
+
+    return items;
+  }
+
+  function getCartQty(productId) {
+    const item = State.getState().cart.find((c) => c.productId === productId);
+    return item ? item.qty : 0;
+  }
+
+  function renderCatalog() {
+    const grid = document.getElementById("product-grid");
+    const empty = document.getElementById("catalog-empty");
+    const countEl = document.getElementById("catalog-count");
+    const metricCount = document.getElementById("metric-products-count");
+    if (!grid || !empty) return;
+
+    const s = State.getState();
+    const items = getFilteredProducts();
+    const esc = State.escapeHtml;
+
+    if (metricCount) metricCount.textContent = String(s.products.length);
+    if (countEl) {
+      const discountCount = items.filter((p) => Number(p.discount) > 0).length;
+      countEl.textContent = "Показано: " + items.length + " из " + s.products.length + (discountCount ? " · со скидкой: " + discountCount : "");
+    }
+
+    if (items.length === 0) {
+      grid.innerHTML = "";
+      empty.hidden = false;
+      return;
+    }
+
+    empty.hidden = true;
+    grid.innerHTML = items.map((p) => {
+      const discount = State.clamp(p.discount || 0, 0, 90);
+      const finalPrice = State.getFinalPrice(p);
+      const qty = getCartQty(p.id);
+      const outClass = p.inStock ? "" : " is-out-of-stock";
+
+      let actionHtml = "";
+      if (!p.inStock) {
+        actionHtml = '<button type="button" class="btn btn--secondary btn--full" disabled>Нет в наличии</button>';
+      } else if (qty > 0) {
+        actionHtml =
+          '<div class="qty-stepper">' +
+            '<button type="button" class="qty-stepper__btn" data-qty-dec="' + esc(p.id) + '" aria-label="Уменьшить">−</button>' +
+            '<span class="qty-stepper__value">' + qty + ' шт.</span>' +
+            '<button type="button" class="qty-stepper__btn" data-qty-inc="' + esc(p.id) + '" aria-label="Увеличить">+</button>' +
+          '</div>';
+      } else {
+        actionHtml = '<button type="button" class="btn btn--primary btn--full" data-add-cart="' + esc(p.id) + '">В корзину</button>';
+      }
+
+      return (
+        '<article class="product-card' + outClass + '">' +
+          '<div class="product-card__media" data-open-product="' + esc(p.id) + '">' +
+            '<div class="product-card__badges">' +
+              (discount > 0 ? '<span class="badge badge--discount">−' + discount + '%</span>' : '<span></span>') +
+              (!p.inStock
+                ? '<span class="badge badge--stock-out">Нет в наличии</span>'
+                : (p.rx ? '<span class="badge badge--rx">По рецепту</span>' : '<span class="badge badge--rx">Без рецепта</span>')) +
+            '</div>' +
+            window.ShakhApp.renderMedicineGraphic(p) +
+          '</div>' +
+          '<div class="product-card__category">' + esc(p.category) + '</div>' +
+          '<h3 class="product-card__title" data-open-product="' + esc(p.id) + '">' + esc(p.name) + '</h3>' +
+          '<div class="product-card__dosage">' + esc(p.dosage) + ' · ' + esc(p.manufacturer) + '</div>' +
+          '<div class="product-card__footer">' +
+            '<div class="price-block">' +
+              '<span class="price-block__current">' + State.formatPrice(finalPrice) + '</span>' +
+              (discount > 0 ? '<span class="price-block__old">' + State.formatPrice(p.price) + '</span>' : '') +
+            '</div>' +
+            actionHtml +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    State.bindImageFallback(grid);
+
+    grid.querySelectorAll("[data-open-product]").forEach((el) => {
+      el.addEventListener("click", () => openProductModal(el.getAttribute("data-open-product")));
+    });
+    grid.querySelectorAll("[data-add-cart]").forEach((btn) => {
+      btn.addEventListener("click", () => addToCart(btn.getAttribute("data-add-cart")));
+    });
+    grid.querySelectorAll("[data-qty-inc]").forEach((btn) => {
+      btn.addEventListener("click", () => changeCartQty(btn.getAttribute("data-qty-inc"), 1));
+    });
+    grid.querySelectorAll("[data-qty-dec]").forEach((btn) => {
+      btn.addEventListener("click", () => changeCartQty(btn.getAttribute("data-qty-dec"), -1));
+    });
+  }
+
+  function renderBranches() {
+    const grid = document.getElementById("branches-grid");
+    if (!grid) return;
+    const esc = State.escapeHtml;
+    const branches = window.ShakhApp.DEFAULTS.branches;
+
+    grid.innerHTML = branches.map((b) => (
+      '<article class="branch-card">' +
+        '<div class="branch-card__top">' +
+          '<span class="branch-card__district">' + esc(b.district) + '</span>' +
+          (b.is24h ? '<span class="branch-card__badge">24/7</span>' : '') +
+        '</div>' +
+        '<div class="branch-card__address">' + esc(b.address) + '</div>' +
+        '<div class="branch-card__hours">' + esc(b.hours) + '</div>' +
+      '</article>'
+    )).join("");
+  }
+
+  function openProductModal(productId) {
+    const s = State.getState();
+    const p = s.products.find((item) => item.id === productId);
+    const modal = document.getElementById("product-modal");
+    const body = document.getElementById("product-modal-body");
+    if (!p || !modal || !body) return;
+
+    const esc = State.escapeHtml;
+    const discount = State.clamp(p.discount || 0, 0, 90);
+    const finalPrice = State.getFinalPrice(p);
+
+    body.innerHTML =
+      '<div class="product-detail">' +
+        '<div class="product-detail__media">' +
+          (discount > 0 ? '<span class="badge badge--discount" style="position:absolute;top:12px;left:12px;">−' + discount + '%</span>' : '') +
+          window.ShakhApp.renderMedicineGraphic(p) +
+        '</div>' +
+        '<div>' +
+          '<div class="product-card__category">' + esc(p.category) + '</div>' +
+          '<h2 id="product-modal-title" style="margin:4px 0 0;font-size:24px;font-weight:800;">' + esc(p.name) + '</h2>' +
+          '<div class="product-detail__meta">' +
+            '<span class="meta-pill">' + esc(p.dosage) + '</span>' +
+            '<span class="meta-pill">' + esc(p.manufacturer) + '</span>' +
+            '<span class="meta-pill">' + (p.rx ? 'По рецепту' : 'Без рецепта') + '</span>' +
+            '<span class="meta-pill">' + (p.inStock ? 'В наличии' : 'Нет в наличии') + '</span>' +
+          '</div>' +
+          '<p class="product-detail__desc">' + esc(p.description || "Подробное описание отсутствует.") + '</p>' +
+          '<div class="price-block" style="margin-bottom:16px;">' +
+            '<span class="price-block__current" style="font-size:26px;">' + State.formatPrice(finalPrice) + '</span>' +
+            (discount > 0 ? '<span class="price-block__old" style="font-size:16px;">' + State.formatPrice(p.price) + '</span>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn--primary btn--lg" id="modal-add-to-cart" ' + (!p.inStock ? 'disabled' : '') + '>' +
+              (p.inStock ? 'Добавить в корзину' : 'Нет в наличии') +
+            '</button>' +
+            '<button type="button" class="btn btn--secondary btn--lg" data-close-overlay="product-modal">Закрыть</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    State.bindImageFallback(body);
+
+    const addBtn = document.getElementById("modal-add-to-cart");
+    if (addBtn) {
+      addBtn.addEventListener("click", () => {
+        addToCart(p.id);
+        window.ShakhApp.closeOverlay("product-modal");
+      });
+    }
+
+    body.querySelectorAll("[data-close-overlay]").forEach((el) => {
+      el.addEventListener("click", () => window.ShakhApp.closeOverlay(el.getAttribute("data-close-overlay")));
+    });
+
+    window.ShakhApp.openOverlay("product-modal");
+  }
+
+  function addToCart(productId) {
+    const s = State.getState();
+    const p = s.products.find((item) => item.id === productId);
+    if (!p || !p.inStock) return;
+
+    s.ui.lastCompletedOrder = null;
+    const existing = s.cart.find((item) => item.productId === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      s.cart.push({ productId, qty: 1 });
+    }
+    State.saveState();
+    renderCatalog();
+    renderCartBadge();
+    if (!document.getElementById("cart-drawer").hidden) {
+      renderCartDrawer();
+    }
+    State.showToast("«" + p.name + "» добавлен в корзину");
+  }
+
+  function changeCartQty(productId, delta) {
+    const s = State.getState();
+    const idx = s.cart.findIndex((item) => item.productId === productId);
+    if (idx === -1) return;
+    s.cart[idx].qty += delta;
+    if (s.cart[idx].qty <= 0) {
+      s.cart.splice(idx, 1);
+    }
+    State.saveState();
+    renderCatalog();
+    renderCartBadge();
+    if (!document.getElementById("cart-drawer").hidden) {
+      renderCartDrawer();
+    }
+  }
+
+  function removeFromCart(productId) {
+    const s = State.getState();
+    s.cart = s.cart.filter((item) => item.productId !== productId);
+    State.saveState();
+    renderCatalog();
+    renderCartBadge();
+    if (!document.getElementById("cart-drawer").hidden) {
+      renderCartDrawer();
+    }
+  }
+
+  function getCartTotals() {
+    const s = State.getState();
+    let count = 0;
+    let subtotal = 0;
+    let baseSubtotal = 0;
+    const resolvedItems = [];
+
+    s.cart.forEach((ci) => {
+      const product = s.products.find((p) => p.id === ci.productId);
+      if (!product) return;
+      const unitBase = Math.max(0, Number(product.price) || 0);
+      const unitPrice = State.getFinalPrice(product);
+      count += ci.qty;
+      subtotal += unitPrice * ci.qty;
+      baseSubtotal += unitBase * ci.qty;
+      resolvedItems.push({
+        product,
+        qty: ci.qty,
+        unitBase,
+        unitPrice,
+        lineTotal: unitPrice * ci.qty,
+        lineBaseTotal: unitBase * ci.qty
+      });
+    });
+
+    const discountSaving = Math.max(0, baseSubtotal - subtotal);
+    let delivery = s.deliveryOptions.find((d) => d.id === s.ui.selectedDeliveryId) || s.deliveryOptions[0];
+    const deliveryPrice = count > 0 ? Math.max(0, Number(delivery.price) || 0) : 0;
+    const total = subtotal + deliveryPrice;
+
+    return { count, subtotal, baseSubtotal, discountSaving, delivery, deliveryPrice, total, resolvedItems };
+  }
+
+  function renderCartBadge() {
+    const countBadge = document.getElementById("cart-count-badge");
+    const sumBadge = document.getElementById("cart-sum-badge");
+    const totals = getCartTotals();
+
+    if (countBadge) countBadge.textContent = String(totals.count);
+    if (sumBadge) {
+      if (totals.count > 0) {
+        sumBadge.hidden = false;
+        sumBadge.textContent = State.formatPrice(totals.subtotal);
+      } else {
+        sumBadge.hidden = true;
+      }
+    }
+  }
+
+  function openCartDrawer() {
+    renderCartDrawer();
+    window.ShakhApp.openOverlay("cart-drawer");
+  }
+
+  function renderCartDrawer() {
+    const body = document.getElementById("cart-drawer-body");
+    const sub = document.getElementById("cart-drawer-subtitle");
+    if (!body) return;
+
+    const s = State.getState();
+    const esc = State.escapeHtml;
+    const totals = getCartTotals();
+
+    if (s.ui.lastCompletedOrder && totals.count === 0) {
+      const ord = s.ui.lastCompletedOrder;
+      if (sub) sub.textContent = "Заказ успешно оформлен";
+      body.innerHTML =
+        '<div class="order-success">' +
+          '<div class="order-success__icon" aria-hidden="true">✓</div>' +
+          '<h3 style="margin:0;font-size:22px;">Заказ ' + esc(ord.id) + ' принят!</h3>' +
+          '<p style="margin:0;color:var(--color-text-muted);font-size:14px;">Спасибо за заказ в «' + esc(s.siteContent.brandName) + '». Оператор уже передаёт его в сборку.</p>' +
+          '<div class="order-success__box">' +
+            '<div><strong>Получатель:</strong> ' + esc(ord.customerName) + ' (' + esc(ord.phone) + ')</div>' +
+            '<div><strong>Способ доставки:</strong> ' + esc(ord.deliveryName) + ' · ' + esc(ord.deliveryEta) + '</div>' +
+            '<div><strong>Адрес / филиал:</strong> ' + esc(ord.address) + '</div>' +
+            '<div><strong>Оплата:</strong> ' + esc(ord.paymentMethod) + '</div>' +
+            '<div><strong>Итого:</strong> ' + State.formatPrice(ord.total) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px;width:100%;margin-top:6px;">' +
+            '<button type="button" class="btn btn--primary btn--full" id="continue-shopping-btn">Продолжить покупки</button>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("continue-shopping-btn").addEventListener("click", () => {
+        s.ui.lastCompletedOrder = null;
+        window.ShakhApp.closeOverlay("cart-drawer");
+      });
+      return;
+    }
+
+    if (totals.resolvedItems.length === 0) {
+      if (sub) sub.textContent = "Пока пусто";
+      body.innerHTML =
+        '<div class="cart-empty">' +
+          '<div class="cart-empty__icon" aria-hidden="true">🛒</div>' +
+          '<h3 style="margin:0 0 6px;color:var(--color-text);">Ваша корзина пуста</h3>' +
+          '<p style="margin:0 0 18px;font-size:14px;">Добавьте нужные препараты из каталога, а затем выберите пешего курьера, автокурьера или такси.</p>' +
+          '<button type="button" class="btn btn--primary" id="empty-cart-close-btn">Выбрать препараты</button>' +
+        '</div>';
+      document.getElementById("empty-cart-close-btn").addEventListener("click", () => {
+        window.ShakhApp.closeOverlay("cart-drawer");
+      });
+      return;
+    }
+
+    if (sub) sub.textContent = "Позиций в заказе: " + totals.count;
+
+    const itemsHtml = totals.resolvedItems.map((item) => {
+      const p = item.product;
+      const hasDiscount = item.lineBaseTotal > item.lineTotal;
+      return (
+        '<div class="cart-item">' +
+          '<div class="cart-item__thumb">' + window.ShakhApp.renderMedicineGraphic(p) + '</div>' +
+          '<div>' +
+            '<div class="cart-item__title">' + esc(p.name) + '</div>' +
+            '<div class="cart-item__sub">' + esc(p.dosage) + ' · ' + State.formatPrice(item.unitPrice) + ' / шт.</div>' +
+            '<div class="cart-item__controls">' +
+              '<button type="button" class="mini-btn" data-cart-dec="' + esc(p.id) + '" aria-label="Меньше">−</button>' +
+              '<span class="cart-item__qty">' + item.qty + '</span>' +
+              '<button type="button" class="mini-btn" data-cart-inc="' + esc(p.id) + '" aria-label="Больше">+</button>' +
+              '<button type="button" class="mini-btn mini-btn--del" data-cart-del="' + esc(p.id) + '" title="Удалить">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cart-item__sum">' +
+            '<strong>' + State.formatPrice(item.lineTotal) + '</strong>' +
+            (hasDiscount ? '<s>' + State.formatPrice(item.lineBaseTotal) + '</s>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    const deliveryHtml = s.deliveryOptions.map((opt) => {
+      const isSelected = opt.id === totals.delivery.id;
+      const priceText = Number(opt.price) > 0 ? State.formatPrice(opt.price) : "0 ₽";
+      return (
+        '<label class="delivery-option' + (isSelected ? ' is-selected' : '') + '">' +
+          '<input type="radio" name="deliveryOption" value="' + esc(opt.id) + '"' + (isSelected ? ' checked' : '') + '>' +
+          '<span class="delivery-option__icon" aria-hidden="true">' + window.ShakhApp.getDeliveryIconSvg(opt.icon) + '</span>' +
+          '<span class="delivery-option__info">' +
+            '<div class="delivery-option__name">' + esc(opt.name) + '</div>' +
+            '<div class="delivery-option__desc">' + esc(opt.eta) + ' · ' + esc(opt.description) + '</div>' +
+          '</span>' +
+          '<span class="delivery-option__price">' + esc(priceText) + '</span>' +
+        '</label>'
+      );
+    }).join("");
+
+    const branchOptions = window.ShakhApp.DEFAULTS.branches.map((b) => (
+      '<option value="' + esc(b.address) + '">' + esc(b.address) + ' (' + (b.is24h ? '24/7' : '08:00–22:00') + ')</option>'
+    )).join("");
+
+    const addressFieldHtml = totals.delivery.requiresAddress !== false
+      ? '<div class="field">' +
+          '<label for="checkout-address">Адрес доставки в ' + esc(s.siteContent.city) + ' *</label>' +
+          '<input type="text" id="checkout-address" name="address" placeholder="ул. Ярагского, д. 15, кв. 4" required>' +
+        '</div>'
+      : '<div class="field">' +
+          '<label for="checkout-branch">Филиал для самовывоза *</label>' +
+          '<select id="checkout-branch" name="branch">' + branchOptions + '</select>' +
+        '</div>';
+
+    body.innerHTML =
+      '<div class="cart-items">' + itemsHtml + '</div>' +
+      '<div>' +
+        '<h3 class="drawer-section-title">Способ доставки и курьер</h3>' +
+        '<div class="delivery-options" id="delivery-options-list">' + deliveryHtml + '</div>' +
+      '</div>' +
+      '<form id="checkout-form" class="form-stack" novalidate>' +
+        '<h3 class="drawer-section-title" style="margin-bottom:0;">Данные получателя</h3>' +
+        '<div class="form-row-2">' +
+          '<div class="field">' +
+            '<label for="checkout-name">Ваше имя *</label>' +
+            '<input type="text" id="checkout-name" name="customerName" placeholder="Ислам" required>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="checkout-phone">Телефон *</label>' +
+            '<input type="tel" id="checkout-phone" name="phone" placeholder="+7 (928) 000-00-00" required>' +
+          '</div>' +
+        '</div>' +
+        addressFieldHtml +
+        '<div class="form-row-2">' +
+          '<div class="field">' +
+            '<label for="checkout-payment">Оплата</label>' +
+            '<select id="checkout-payment" name="paymentMethod">' +
+              '<option value="Картой курьеру">Картой курьеру</option>' +
+              '<option value="Наличными курьеру">Наличными курьеру</option>' +
+              '<option value="Онлайн-перевод / СБП">Онлайн-перевод / СБП</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="checkout-comment">Комментарий</label>' +
+            '<input type="text" id="checkout-comment" name="comment" placeholder="Домофон, этаж...">' +
+          '</div>' +
+        '</div>' +
+        '<div class="checkout-summary">' +
+          '<div class="summary-row"><span>Товары (' + totals.count + ' шт.)</span><strong>' + State.formatPrice(totals.baseSubtotal) + '</strong></div>' +
+          (totals.discountSaving > 0
+            ? '<div class="summary-row summary-row--saving"><span>Экономия по скидкам</span><span>−' + State.formatPrice(totals.discountSaving) + '</span></div>'
+            : '') +
+          '<div class="summary-row"><span>' + esc(totals.delivery.name) + ' (' + esc(totals.delivery.eta) + ')</span><strong>' + (totals.deliveryPrice > 0 ? State.formatPrice(totals.deliveryPrice) : 'Бесплатно') + '</strong></div>' +
+          '<div class="summary-row summary-row--total"><span>Итого к оплате</span><span>' + State.formatPrice(totals.total) + '</span></div>' +
+        '</div>' +
+        '<p class="form-error" id="checkout-error" hidden></p>' +
+        '<button type="submit" class="btn btn--primary btn--lg btn--full">Оформить заказ · ' + State.formatPrice(totals.total) + '</button>' +
+      '</form>';
+
+    State.bindImageFallback(body);
+
+    body.querySelectorAll("[data-cart-inc]").forEach((btn) => {
+      btn.addEventListener("click", () => changeCartQty(btn.getAttribute("data-cart-inc"), 1));
+    });
+    body.querySelectorAll("[data-cart-dec]").forEach((btn) => {
+      btn.addEventListener("click", () => changeCartQty(btn.getAttribute("data-cart-dec"), -1));
+    });
+    body.querySelectorAll("[data-cart-del]").forEach((btn) => {
+      btn.addEventListener("click", () => removeFromCart(btn.getAttribute("data-cart-del")));
+    });
+
+    body.querySelectorAll('input[name="deliveryOption"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        s.ui.selectedDeliveryId = radio.value;
+        const form = document.getElementById("checkout-form");
+        const snapshot = form ? {
+          customerName: form.customerName ? form.customerName.value : "",
+          phone: form.phone ? form.phone.value : "",
+          address: form.address ? form.address.value : "",
+          comment: form.comment ? form.comment.value : "",
+          paymentMethod: form.paymentMethod ? form.paymentMethod.value : "Картой курьеру"
+        } : null;
+        renderCartDrawer();
+        if (snapshot) {
+          const newForm = document.getElementById("checkout-form");
+          if (newForm) {
+            if (newForm.customerName) newForm.customerName.value = snapshot.customerName;
+            if (newForm.phone) newForm.phone.value = snapshot.phone;
+            if (newForm.address) newForm.address.value = snapshot.address;
+            if (newForm.comment) newForm.comment.value = snapshot.comment;
+            if (newForm.paymentMethod) newForm.paymentMethod.value = snapshot.paymentMethod;
+          }
+        }
+      });
+    });
+
+    const form = document.getElementById("checkout-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitOrder(form);
+      });
+    }
+  }
+
+  function generateOrderId() {
+    const orders = State.getState().orders;
+    let maxNum = 1000;
+    orders.forEach((o) => {
+      const m = String(o.id || "").match(/(\d+)$/);
+      if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+    });
+    return "SH-" + (maxNum + 1);
+  }
+
+  function formatNow() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function submitOrder(form) {
+    const s = State.getState();
+    const totals = getCartTotals();
+    const errEl = document.getElementById("checkout-error");
+
+    const showErr = (msg) => {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    };
+
+    const name = form.customerName ? form.customerName.value.trim() : "";
+    const phone = form.phone ? form.phone.value.trim() : "";
+    const needsAddress = totals.delivery.requiresAddress !== false;
+    const address = needsAddress
+      ? (form.address ? form.address.value.trim() : "")
+      : (form.branch ? form.branch.value : "Самовывоз из аптеки «ШАХ»");
+    const paymentMethod = form.paymentMethod ? form.paymentMethod.value : "Картой курьеру";
+    const comment = form.comment ? form.comment.value.trim() : "";
+
+    if (!name) return showErr("Пожалуйста, укажите ваше имя.");
+    if (phone.length < 6) return showErr("Пожалуйста, укажите корректный номер телефона.");
+    if (needsAddress && !address) return showErr("Пожалуйста, укажите адрес доставки в Махачкале.");
+
+    const order = {
+      id: generateOrderId(),
+      createdAt: formatNow(),
+      customerName: name,
+      phone,
+      deliveryId: totals.delivery.id,
+      deliveryName: totals.delivery.name,
+      deliveryEta: totals.delivery.eta,
+      deliveryPrice: totals.deliveryPrice,
+      address,
+      paymentMethod,
+      comment,
+      status: "Новый",
+      items: totals.resolvedItems.map((i) => ({
+        name: i.product.name,
+        qty: i.qty,
+        unitPrice: i.unitPrice
+      })),
+      subtotal: totals.subtotal,
+      discountSaving: totals.discountSaving,
+      total: totals.total
+    };
+
+    s.orders.unshift(order);
+    s.cart = [];
+    s.ui.lastCompletedOrder = order;
+    State.saveState();
+
+    renderCatalog();
+    renderCartBadge();
+    renderCartDrawer();
+    if (window.ShakhApp.Admin && window.ShakhApp.Admin.updateOrdersBadge) {
+      window.ShakhApp.Admin.updateOrdersBadge();
+    }
+    State.showToast("Заказ " + order.id + " оформлен!");
+  }
+
+  function renderAll() {
+    renderSiteContent();
+    renderCategoryFilters();
+    renderCatalog();
+    renderBranches();
+    renderCartBadge();
+  }
+
+  window.ShakhApp.Store = {
+    renderAll,
+    renderSiteContent,
+    renderHeroDelivery,
+    renderCategoryFilters,
+    renderCatalog,
+    renderBranches,
+    renderCartBadge,
+    renderCartDrawer,
+    openCartDrawer,
+    openProductModal,
+    addToCart,
+    changeCartQty,
+    removeFromCart
+  };
+})();
+
+
+/* === js\admin.js === */
+(function () {
+  window.ShakhApp = window.ShakhApp || {};
+  const State = window.ShakhApp.State;
+  const Store = window.ShakhApp.Store;
+
+  const COLOR_FIELDS = [
+    { key: "primary", label: "Основной цвет (бренд, кнопки)" },
+    { key: "accent", label: "Акцент (скидки, бейджи)" },
+    { key: "bg", label: "Фон страницы" },
+    { key: "surface", label: "Фон карточек и окон" },
+    { key: "headerBg", label: "Цвет шапки сайта" },
+    { key: "text", label: "Основной текст" },
+    { key: "textMuted", label: "Второстепенный текст" }
+  ];
+
+  const ORDER_STATUSES = ["Новый", "Собирается", "В пути", "Доставлен", "Отменён"];
+
+  function updateOrdersBadge() {
+    const badge = document.getElementById("admin-orders-badge");
+    if (badge) {
+      badge.textContent = String(State.getState().orders.length);
+    }
+  }
+
+  function openAdmin(tab) {
+    const s = State.getState();
+    if (tab) s.ui.adminTab = tab;
+    updateOrdersBadge();
+    renderAdminTabs();
+    renderAdminBody();
+    window.ShakhApp.openOverlay("admin-modal");
+  }
+
+  function renderAdminTabs() {
+    const s = State.getState();
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-admin-tab") === s.ui.adminTab);
+    });
+  }
+
+  function renderAdminBody() {
+    const body = document.getElementById("admin-body");
+    if (!body) return;
+    const tab = State.getState().ui.adminTab;
+    if (tab === "products") renderProductsTab(body);
+    else if (tab === "theme") renderThemeTab(body);
+    else if (tab === "content") renderContentTab(body);
+    else if (tab === "orders") renderOrdersTab(body);
+  }
+
+  /* ===========================
+     Вкладка: Товары и скидки
+     =========================== */
+  function getEditingProduct() {
+    const s = State.getState();
+    if (!s.ui.editingProductId) return null;
+    return s.products.find((p) => p.id === s.ui.editingProductId) || null;
+  }
+
+  function renderProductsTab(body) {
+    const s = State.getState();
+    const esc = State.escapeHtml;
+    const editProd = getEditingProduct();
+    const showForm = s.ui.showProductForm || Boolean(editProd);
+    const categories = window.ShakhApp.DEFAULTS.categories;
+    const forms = window.ShakhApp.DEFAULTS.forms;
+
+    let formHtml = "";
+    if (showForm) {
+      const p = editProd || {
+        id: "",
+        name: "",
+        dosage: "",
+        category: categories[0],
+        manufacturer: "",
+        price: "",
+        discount: 0,
+        form: "tablets",
+        rx: false,
+        inStock: true,
+        description: "",
+        imageUrl: ""
+      };
+      formHtml =
+        '<div class="admin-card">' +
+          '<h3 class="admin-card__title">' + (editProd ? 'Редактирование: ' + esc(editProd.name) : 'Новый препарат') + '</h3>' +
+          '<form id="admin-product-form" class="form-stack">' +
+            '<div class="form-row-3">' +
+              '<div class="field">' +
+                '<label>Название препарата *</label>' +
+                '<input type="text" name="name" value="' + esc(p.name) + '" placeholder="Напр. Аспирин Кардио" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>Дозировка / фасовка *</label>' +
+                '<input type="text" name="dosage" value="' + esc(p.dosage) + '" placeholder="100 мг, 28 таблеток" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>Производитель</label>' +
+                '<input type="text" name="manufacturer" value="' + esc(p.manufacturer) + '" placeholder="Bayer">' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-row-3">' +
+              '<div class="field">' +
+                '<label>Категория</label>' +
+                '<select name="category">' +
+                  categories.map((cat) => '<option value="' + esc(cat) + '"' + (p.category === cat ? ' selected' : '') + '>' + esc(cat) + '</option>').join("") +
+                '</select>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>Цена (₽) *</label>' +
+                '<input type="number" name="price" min="1" step="1" value="' + esc(p.price) + '" placeholder="350" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>Скидка (% от 0 до 90)</label>' +
+                '<input type="number" name="discount" min="0" max="90" step="1" value="' + esc(p.discount || 0) + '">' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-row-3">' +
+              '<div class="field">' +
+                '<label>Тип упаковки (иконка)</label>' +
+                '<select name="form">' +
+                  forms.map((f) => '<option value="' + esc(f.id) + '"' + (p.form === f.id ? ' selected' : '') + '>' + esc(f.label) + '</option>').join("") +
+                '</select>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label>Ссылка на фото (необязательно)</label>' +
+                '<input type="url" name="imageUrl" value="' + esc(p.imageUrl || "") + '" placeholder="https://...">' +
+              '</div>' +
+              '<div class="field" style="justify-content:flex-end;gap:8px;flex-direction:row;align-items:center;padding-top:18px;">' +
+                '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--color-text);">' +
+                  '<input type="checkbox" name="inStock"' + (p.inStock !== false ? ' checked' : '') + '> В наличии' +
+                '</label>' +
+                '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--color-text);">' +
+                  '<input type="checkbox" name="rx"' + (p.rx ? ' checked' : '') + '> По рецепту' +
+                '</label>' +
+              '</div>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Описание</label>' +
+              '<textarea name="description" placeholder="Краткое описание показаний и применения">' + esc(p.description || "") + '</textarea>' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<button type="submit" class="btn btn--primary">' + (editProd ? 'Сохранить изменения' : 'Добавить в каталог') + '</button>' +
+              '<button type="button" class="btn btn--secondary" id="admin-cancel-product-btn">Отмена</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+    }
+
+    body.innerHTML =
+      '<div class="admin-toolbar">' +
+        '<input type="search" class="admin-search" id="admin-product-search" placeholder="Поиск товара в админке..." value="' + esc(s.ui.adminSearch || "") + '">' +
+        '<button type="button" class="btn btn--primary" id="admin-new-product-btn">+ Добавить препарат</button>' +
+      '</div>' +
+      formHtml +
+      '<div class="admin-table-wrap">' +
+        '<table class="admin-table">' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Препарат</th>' +
+              '<th>Категория</th>' +
+              '<th>Цена (₽)</th>' +
+              '<th>Скидка (%)</th>' +
+              '<th>Итого</th>' +
+              '<th>Статус</th>' +
+              '<th>Действия</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody id="admin-products-tbody"></tbody>' +
+        '</table>' +
+      '</div>';
+
+    renderProductsTableRows();
+
+    const searchInput = document.getElementById("admin-product-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        s.ui.adminSearch = searchInput.value;
+        renderProductsTableRows();
+      });
+    }
+
+    const newBtn = document.getElementById("admin-new-product-btn");
+    if (newBtn) {
+      newBtn.addEventListener("click", () => {
+        s.ui.editingProductId = null;
+        s.ui.showProductForm = true;
+        renderProductsTab(body);
+        body.scrollTop = 0;
+      });
+    }
+
+    const cancelBtn = document.getElementById("admin-cancel-product-btn");
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", () => {
+        s.ui.editingProductId = null;
+        s.ui.showProductForm = false;
+        renderProductsTab(body);
+      });
+    }
+
+    const form = document.getElementById("admin-product-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const dosage = form.dosage.value.trim();
+        const price = Math.max(1, Math.round(Number(form.price.value) || 0));
+        const discount = State.clamp(Math.round(Number(form.discount.value) || 0), 0, 90);
+        if (!name || !dosage) return;
+
+        const payload = {
+          name,
+          dosage,
+          manufacturer: form.manufacturer.value.trim() || "Аптека ШАХ",
+          category: form.category.value,
+          price,
+          discount,
+          form: form.form.value,
+          imageUrl: form.imageUrl.value.trim(),
+          inStock: form.inStock.checked,
+          rx: form.rx.checked,
+          description: form.description.value.trim()
+        };
+
+        if (editProd) {
+          Object.assign(editProd, payload);
+          State.showToast("Товар «" + name + "» обновлён");
+        } else {
+          s.products.unshift(Object.assign({ id: "p-" + Date.now() }, payload));
+          State.showToast("Товар «" + name + "» добавлен в каталог");
+        }
+
+        s.ui.editingProductId = null;
+        s.ui.showProductForm = false;
+        State.saveState();
+        Store.renderCategoryFilters();
+        Store.renderCatalog();
+        Store.renderCartBadge();
+        renderProductsTab(body);
+      });
+    }
+  }
+
+  function renderProductsTableRows() {
+    const tbody = document.getElementById("admin-products-tbody");
+    if (!tbody) return;
+    const s = State.getState();
+    const esc = State.escapeHtml;
+    const q = (s.ui.adminSearch || "").trim().toLowerCase();
+
+    const filtered = s.products.filter((p) => {
+      if (!q) return true;
+      return (p.name + " " + p.category + " " + p.manufacturer + " " + p.dosage).toLowerCase().includes(q);
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--color-text-muted);">Товары не найдены</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((p) => {
+      const finalPrice = State.getFinalPrice(p);
+      return (
+        '<tr data-row-id="' + esc(p.id) + '">' +
+          '<td>' +
+            '<div class="admin-prod-cell">' +
+              '<div class="admin-prod-thumb">' + window.ShakhApp.renderMedicineGraphic(p) + '</div>' +
+              '<div>' +
+                '<div style="font-weight:800;">' + esc(p.name) + '</div>' +
+                '<div style="font-size:12px;color:var(--color-text-muted);">' + esc(p.dosage) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</td>' +
+          '<td>' + esc(p.category) + '</td>' +
+          '<td><input type="number" class="inline-num-input" min="1" step="1" value="' + esc(p.price) + '" data-inline-price="' + esc(p.id) + '" aria-label="Цена"></td>' +
+          '<td><input type="number" class="inline-num-input inline-num-input--sm" min="0" max="90" step="1" value="' + esc(p.discount || 0) + '" data-inline-discount="' + esc(p.id) + '" aria-label="Скидка"></td>' +
+          '<td><span class="final-price-tag" data-final-price-for="' + esc(p.id) + '">' + State.formatPrice(finalPrice) + '</span></td>' +
+          '<td>' +
+            '<button type="button" class="stock-toggle-btn' + (p.inStock ? '' : ' is-off') + '" data-toggle-stock="' + esc(p.id) + '">' +
+              (p.inStock ? 'В наличии' : 'Нет') +
+            '</button>' +
+          '</td>' +
+          '<td>' +
+            '<div class="row-actions">' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-edit-product="' + esc(p.id) + '">Изменить</button>' +
+              '<button type="button" class="btn btn--danger-outline btn--sm" data-delete-product="' + esc(p.id) + '">Удалить</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>'
+      );
+    }).join("");
+
+    State.bindImageFallback(tbody);
+
+    tbody.querySelectorAll("[data-inline-price]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const id = input.getAttribute("data-inline-price");
+        const prod = s.products.find((x) => x.id === id);
+        if (!prod) return;
+        prod.price = Math.max(0, Math.round(Number(input.value) || 0));
+        const tag = tbody.querySelector('[data-final-price-for="' + id + '"]');
+        if (tag) tag.textContent = State.formatPrice(State.getFinalPrice(prod));
+        State.saveState();
+        Store.renderCatalog();
+        Store.renderCartBadge();
+      });
+      input.addEventListener("change", () => {
+        State.showToast("Цена обновлена");
+      });
+    });
+
+    tbody.querySelectorAll("[data-inline-discount]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const id = input.getAttribute("data-inline-discount");
+        const prod = s.products.find((x) => x.id === id);
+        if (!prod) return;
+        prod.discount = State.clamp(Math.round(Number(input.value) || 0), 0, 90);
+        const tag = tbody.querySelector('[data-final-price-for="' + id + '"]');
+        if (tag) tag.textContent = State.formatPrice(State.getFinalPrice(prod));
+        State.saveState();
+        Store.renderCatalog();
+        Store.renderCartBadge();
+      });
+      input.addEventListener("change", () => {
+        State.showToast("Скидка обновлена", "accent");
+      });
+    });
+
+    tbody.querySelectorAll("[data-toggle-stock]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle-stock");
+        const prod = s.products.find((x) => x.id === id);
+        if (!prod) return;
+        prod.inStock = !prod.inStock;
+        btn.classList.toggle("is-off", !prod.inStock);
+        btn.textContent = prod.inStock ? "В наличии" : "Нет";
+        State.saveState();
+        Store.renderCatalog();
+      });
+    });
+
+    tbody.querySelectorAll("[data-edit-product]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        s.ui.editingProductId = btn.getAttribute("data-edit-product");
+        s.ui.showProductForm = true;
+        const adminBody = document.getElementById("admin-body");
+        renderProductsTab(adminBody);
+        if (adminBody) adminBody.scrollTop = 0;
+      });
+    });
+
+    tbody.querySelectorAll("[data-delete-product]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete-product");
+        const prod = s.products.find((x) => x.id === id);
+        if (!prod) return;
+        s.products = s.products.filter((x) => x.id !== id);
+        s.cart = s.cart.filter((c) => c.productId !== id);
+        if (s.ui.editingProductId === id) {
+          s.ui.editingProductId = null;
+          s.ui.showProductForm = false;
+        }
+        State.saveState();
+        Store.renderCategoryFilters();
+        Store.renderCatalog();
+        Store.renderCartBadge();
+        renderProductsTableRows();
+        State.showToast("«" + prod.name + "» удалён", "danger");
+      });
+    });
+  }
+
+  /* ===========================
+     Вкладка: Темы и палитра
+     =========================== */
+  function renderThemeTab(body) {
+    const s = State.getState();
+    const esc = State.escapeHtml;
+    const allThemes = State.getAllThemes();
+    const currentColors = s.theme.colors;
+
+    const themeCardsHtml = allThemes.map((t) => {
+      const isActive = s.theme.activeThemeId === t.id;
+      const c = t.colors;
+      return (
+        '<div class="theme-card' + (isActive ? ' is-active' : '') + '" data-apply-theme="' + esc(t.id) + '" role="button" tabindex="0">' +
+          (!t.isBuiltIn ? '<button type="button" class="theme-card__del" data-delete-theme="' + esc(t.id) + '" title="Удалить тему">×</button>' : '') +
+          '<div class="theme-swatches">' +
+            '<span class="theme-swatch" style="background:' + esc(c.primary) + '"></span>' +
+            '<span class="theme-swatch" style="background:' + esc(c.accent) + '"></span>' +
+            '<span class="theme-swatch" style="background:' + esc(c.bg) + '"></span>' +
+            '<span class="theme-swatch" style="background:' + esc(c.headerBg) + '"></span>' +
+          '</div>' +
+          '<div class="theme-card__name">' + esc(t.name) + '</div>' +
+          '<div class="theme-card__desc">' + esc(t.description || 'Пользовательская тема') + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    const colorControlsHtml = COLOR_FIELDS.map((f) => {
+      const hexVal = State.normalizeHex(currentColors[f.key], "#0F8B5D");
+      return (
+        '<div class="color-control">' +
+          '<input type="color" value="' + esc(hexVal) + '" data-color-picker="' + esc(f.key) + '" aria-label="' + esc(f.label) + '">' +
+          '<div class="color-control__meta">' +
+            '<span class="color-control__label">' + esc(f.label) + '</span>' +
+            '<input type="text" class="color-control__hex" value="' + esc(hexVal) + '" maxlength="7" data-color-hex="' + esc(f.key) + '" aria-label="HEX ' + esc(f.label) + '">' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    body.innerHTML =
+      '<div class="themes-layout">' +
+        '<div style="display:grid;gap:18px;">' +
+          '<div class="admin-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">' +
+              '<h3 class="admin-card__title" style="margin:0;">Готовые темы оформления</h3>' +
+              '<button type="button" class="btn btn--secondary btn--sm" id="reset-classic-theme-btn">Вернуть «Шах Классик»</button>' +
+            '</div>' +
+            '<div class="theme-grid">' + themeCardsHtml + '</div>' +
+          '</div>' +
+          '<div class="admin-card">' +
+            '<h3 class="admin-card__title">Кастомная палитра (настройте любой цвет)</h3>' +
+            '<div class="palette-grid">' + colorControlsHtml + '</div>' +
+          '</div>' +
+          '<div class="admin-card">' +
+            '<h3 class="admin-card__title">Сохранить свою тему в список</h3>' +
+            '<div class="save-theme-row">' +
+              '<input type="text" id="custom-theme-name" placeholder="Название темы (например, Изумруд Ночь)">' +
+              '<button type="button" class="btn btn--primary" id="save-custom-theme-btn">Сохранить тему в пресеты</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="theme-preview">' +
+          '<div class="theme-preview__promo" id="preview-promo">' + esc(s.siteContent.city) + ' · Доставка от 15 мин</div>' +
+          '<div class="theme-preview__header">' +
+            '<span class="theme-preview__brand" id="preview-brand">' + esc(s.siteContent.brandName) + '</span>' +
+            '<span class="badge badge--discount">−20%</span>' +
+          '</div>' +
+          '<div class="theme-preview__body">' +
+            '<div class="theme-preview__card">' +
+              '<span style="font-size:11px;font-weight:700;color:var(--color-primary);">Простуда и грипп</span>' +
+              '<strong style="font-size:15px;">ТераФлю Лимон</strong>' +
+              '<span class="theme-preview__muted">10 пакетиков для раствора</span>' +
+              '<div style="display:flex;align-items:baseline;gap:8px;margin-top:4px;">' +
+                '<strong style="font-size:18px;">496 ₽</strong>' +
+                '<s class="theme-preview__muted">620 ₽</s>' +
+              '</div>' +
+              '<button type="button" class="btn btn--primary btn--sm btn--full" style="margin-top:4px;pointer-events:none;">В корзину</button>' +
+            '</div>' +
+            '<div class="theme-preview__card" style="padding:10px 14px;">' +
+              '<div style="font-size:12px;font-weight:700;">Так будет выглядеть витрина</div>' +
+              '<div class="theme-preview__muted">Контраст текста на кнопках и в шапке подбирается автоматически.</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const syncThemeSelectionUI = () => {
+      body.querySelectorAll(".theme-card").forEach((card) => {
+        card.classList.toggle("is-active", card.getAttribute("data-apply-theme") === s.theme.activeThemeId);
+      });
+      COLOR_FIELDS.forEach((f) => {
+        const hex = State.normalizeHex(s.theme.colors[f.key], "#0F8B5D");
+        const picker = body.querySelector('[data-color-picker="' + f.key + '"]');
+        const txt = body.querySelector('[data-color-hex="' + f.key + '"]');
+        if (picker) picker.value = hex;
+        if (txt) txt.value = hex;
+      });
+    };
+
+    body.querySelectorAll("[data-apply-theme]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-delete-theme]")) return;
+        const themeId = card.getAttribute("data-apply-theme");
+        const found = State.getAllThemes().find((t) => t.id === themeId);
+        if (!found) return;
+        s.theme.activeThemeId = found.id;
+        s.theme.colors = State.deepClone(found.colors);
+        State.applyThemeToDOM(s.theme.colors);
+        State.saveState();
+        syncThemeSelectionUI();
+        State.showToast("Тема «" + found.name + "» применена");
+      });
+    });
+
+    body.querySelectorAll("[data-delete-theme]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-delete-theme");
+        s.theme.customThemes = (s.theme.customThemes || []).filter((t) => t.id !== id);
+        if (s.theme.activeThemeId === id) {
+          s.theme.activeThemeId = "custom";
+        }
+        State.saveState();
+        renderThemeTab(body);
+        State.showToast("Пользовательская тема удалена", "danger");
+      });
+    });
+
+    body.querySelectorAll("[data-color-picker]").forEach((picker) => {
+      picker.addEventListener("input", () => {
+        const key = picker.getAttribute("data-color-picker");
+        const hex = State.normalizeHex(picker.value, s.theme.colors[key]);
+        s.theme.colors[key] = hex;
+        s.theme.activeThemeId = "custom";
+        const txt = body.querySelector('[data-color-hex="' + key + '"]');
+        if (txt) txt.value = hex;
+        body.querySelectorAll(".theme-card").forEach((c) => c.classList.remove("is-active"));
+        State.applyThemeToDOM(s.theme.colors);
+        State.saveState();
+      });
+    });
+
+    body.querySelectorAll("[data-color-hex]").forEach((txt) => {
+      txt.addEventListener("input", () => {
+        const key = txt.getAttribute("data-color-hex");
+        const raw = txt.value.trim();
+        const withHash = raw.startsWith("#") ? raw : "#" + raw;
+        if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
+          const hex = withHash.toUpperCase();
+          s.theme.colors[key] = hex;
+          s.theme.activeThemeId = "custom";
+          const picker = body.querySelector('[data-color-picker="' + key + '"]');
+          if (picker) picker.value = hex;
+          body.querySelectorAll(".theme-card").forEach((c) => c.classList.remove("is-active"));
+          State.applyThemeToDOM(s.theme.colors);
+          State.saveState();
+        }
+      });
+    });
+
+    document.getElementById("reset-classic-theme-btn").addEventListener("click", () => {
+      const classic = window.ShakhApp.DEFAULTS.presetThemes[0];
+      s.theme.activeThemeId = classic.id;
+      s.theme.colors = State.deepClone(classic.colors);
+      State.applyThemeToDOM(s.theme.colors);
+      State.saveState();
+      syncThemeSelectionUI();
+      State.showToast("Возвращена тема «Шах Классик»");
+    });
+
+    document.getElementById("save-custom-theme-btn").addEventListener("click", () => {
+      const nameInput = document.getElementById("custom-theme-name");
+      const name = nameInput ? nameInput.value.trim() : "";
+      if (!name) {
+        State.showToast("Введите название темы", "accent");
+        return;
+      }
+      const newTheme = {
+        id: "custom-" + Date.now(),
+        name,
+        description: "Сохранена вручную",
+        isBuiltIn: false,
+        colors: State.deepClone(s.theme.colors)
+      };
+      s.theme.customThemes = s.theme.customThemes || [];
+      s.theme.customThemes.push(newTheme);
+      s.theme.activeThemeId = newTheme.id;
+      State.saveState();
+      renderThemeTab(body);
+      State.showToast("Тема «" + name + "» сохранена!");
+    });
+  }
+
+  /* ===========================
+     Вкладка: Названия и тексты
+     =========================== */
+  function renderContentTab(body) {
+    const s = State.getState();
+    const c = s.siteContent;
+    const esc = State.escapeHtml;
+
+    const deliveryRows = s.deliveryOptions.map((opt, idx) => (
+      '<div class="form-row-3" style="padding:12px;border-radius:12px;background:var(--color-surface);border:1px solid var(--color-border);">' +
+        '<div class="field">' +
+          '<label>Название (' + esc(opt.id) + ')</label>' +
+          '<input type="text" value="' + esc(opt.name) + '" data-deliv-idx="' + idx + '" data-deliv-field="name">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label>Время доставки</label>' +
+          '<input type="text" value="' + esc(opt.eta) + '" data-deliv-idx="' + idx + '" data-deliv-field="eta">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label>Стоимость (₽)</label>' +
+          '<input type="number" min="0" step="10" value="' + esc(opt.price) + '" data-deliv-idx="' + idx + '" data-deliv-field="price">' +
+        '</div>' +
+      '</div>'
+    )).join("");
+
+    body.innerHTML =
+      '<div class="admin-card">' +
+        '<h3 class="admin-card__title">Бренд и контакты</h3>' +
+        '<div class="form-stack">' +
+          '<div class="form-row-3">' +
+            '<div class="field">' +
+              '<label>Название аптеки</label>' +
+              '<input type="text" value="' + esc(c.brandName) + '" data-content-key="brandName">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Подзаголовок</label>' +
+              '<input type="text" value="' + esc(c.brandSubtitle) + '" data-content-key="brandSubtitle">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Город</label>' +
+              '<input type="text" value="' + esc(c.city) + '" data-content-key="city">' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-row-2">' +
+            '<div class="field">' +
+              '<label>Телефон справочной</label>' +
+              '<input type="text" value="' + esc(c.phone) + '" data-content-key="phone">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Текст кнопки корзины</label>' +
+              '<input type="text" value="' + esc(c.cartButtonLabel) + '" data-content-key="cartButtonLabel">' +
+            '</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Верхняя промо-строка</label>' +
+            '<input type="text" value="' + esc(c.promoText) + '" data-content-key="promoText">' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="admin-card">' +
+        '<h3 class="admin-card__title">Заголовки сайта</h3>' +
+        '<div class="form-stack">' +
+          '<div class="field">' +
+            '<label>Главный заголовок (Hero)</label>' +
+            '<input type="text" value="' + esc(c.heroTitle) + '" data-content-key="heroTitle">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Подзаголовок (Hero)</label>' +
+            '<textarea data-content-key="heroSubtitle">' + esc(c.heroSubtitle) + '</textarea>' +
+          '</div>' +
+          '<div class="form-row-2">' +
+            '<div class="field">' +
+              '<label>Заголовок каталога</label>' +
+              '<input type="text" value="' + esc(c.catalogTitle) + '" data-content-key="catalogTitle">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Текст в подвале</label>' +
+              '<input type="text" value="' + esc(c.footerNote) + '" data-content-key="footerNote">' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="admin-card">' +
+        '<h3 class="admin-card__title">Названия и тарифы курьеров</h3>' +
+        '<p style="margin:0 0 12px;font-size:13px;color:var(--color-text-muted);">Изменения сразу применяются на главном экране и в корзине при расчёте доставки.</p>' +
+        '<div class="form-stack">' + deliveryRows + '</div>' +
+      '</div>';
+
+    body.querySelectorAll("[data-content-key]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const key = input.getAttribute("data-content-key");
+        s.siteContent[key] = input.value;
+        State.saveState();
+        Store.renderSiteContent();
+      });
+    });
+
+    body.querySelectorAll("[data-deliv-idx]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const idx = Number(input.getAttribute("data-deliv-idx"));
+        const field = input.getAttribute("data-deliv-field");
+        const opt = s.deliveryOptions[idx];
+        if (!opt) return;
+        if (field === "price") {
+          opt.price = Math.max(0, Math.round(Number(input.value) || 0));
+        } else {
+          opt[field] = input.value;
+        }
+        State.saveState();
+        Store.renderHeroDelivery();
+      });
+    });
+  }
+
+  /* ===========================
+     Вкладка: Заказы
+     =========================== */
+  function renderOrdersTab(body) {
+    const s = State.getState();
+    const esc = State.escapeHtml;
+    const totalRevenue = s.orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+    const activeOrders = s.orders.filter((o) => o.status !== "Доставлен" && o.status !== "Отменён").length;
+
+    const ordersHtml = s.orders.length === 0
+      ? '<div class="empty-state"><div class="empty-state__icon">📦</div><h3>Заказов пока нет</h3><p>Оформите тестовый заказ через корзину — он сразу появится здесь.</p></div>'
+      : s.orders.map((ord) => (
+          '<article class="order-card">' +
+            '<div class="order-card__head">' +
+              '<div>' +
+                '<span class="order-card__id">' + esc(ord.id) + '</span>' +
+                '<span class="order-card__date">' + esc(ord.createdAt) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<select class="select-control" data-order-status="' + esc(ord.id) + '" aria-label="Статус заказа">' +
+                  ORDER_STATUSES.map((st) => '<option value="' + esc(st) + '"' + (ord.status === st ? ' selected' : '') + '>' + esc(st) + '</option>').join("") +
+                '</select>' +
+                '<button type="button" class="btn btn--danger-outline btn--sm" data-delete-order="' + esc(ord.id) + '">Удалить</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="order-card__grid">' +
+              '<div><strong style="color:var(--color-text-muted);font-size:11px;text-transform:uppercase;">Клиент</strong><div>' + esc(ord.customerName) + '<br>' + esc(ord.phone) + '</div></div>' +
+              '<div><strong style="color:var(--color-text-muted);font-size:11px;text-transform:uppercase;">Доставка</strong><div>' + esc(ord.deliveryName) + ' (' + (Number(ord.deliveryPrice) > 0 ? State.formatPrice(ord.deliveryPrice) : 'Бесплатно') + ')<br>' + esc(ord.deliveryEta || '') + '</div></div>' +
+              '<div><strong style="color:var(--color-text-muted);font-size:11px;text-transform:uppercase;">Адрес / филиал</strong><div>' + esc(ord.address) + (ord.comment ? '<br><span style="color:var(--color-text-muted);">' + esc(ord.comment) + '</span>' : '') + '</div></div>' +
+            '</div>' +
+            '<div class="order-card__items">' +
+              (ord.items || []).map((i) => '<div>• ' + esc(i.name) + ' — ' + i.qty + ' шт. × ' + State.formatPrice(i.unitPrice) + '</div>').join("") +
+            '</div>' +
+            '<div class="order-card__foot">' +
+              '<span style="font-size:13px;color:var(--color-text-muted);">Оплата: ' + esc(ord.paymentMethod || 'Картой курьеру') + '</span>' +
+              '<strong style="font-size:17px;">Итого: ' + State.formatPrice(ord.total) + '</strong>' +
+            '</div>' +
+          '</article>'
+        )).join("");
+
+    body.innerHTML =
+      '<div class="orders-stats">' +
+        '<div class="stat-tile"><div class="stat-tile__label">Всего заказов</div><div class="stat-tile__value">' + s.orders.length + '</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__label">В работе</div><div class="stat-tile__value">' + activeOrders + '</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__label">Сумма заказов</div><div class="stat-tile__value">' + State.formatPrice(totalRevenue) + '</div></div>' +
+      '</div>' +
+      '<div style="display:grid;gap:12px;">' + ordersHtml + '</div>';
+
+    body.querySelectorAll("[data-order-status]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const id = sel.getAttribute("data-order-status");
+        const ord = s.orders.find((o) => o.id === id);
+        if (!ord) return;
+        ord.status = sel.value;
+        State.saveState();
+        State.showToast("Статус " + id + ": " + sel.value);
+      });
+    });
+
+    body.querySelectorAll("[data-delete-order]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete-order");
+        s.orders = s.orders.filter((o) => o.id !== id);
+        State.saveState();
+        updateOrdersBadge();
+        renderOrdersTab(body);
+        State.showToast("Заказ " + id + " удалён", "danger");
+      });
+    });
+  }
+
+  function initAdminEvents() {
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = State.getState();
+        s.ui.adminTab = btn.getAttribute("data-admin-tab");
+        renderAdminTabs();
+        renderAdminBody();
+      });
+    });
+
+    const resetBtn = document.getElementById("admin-reset-all-btn");
+    if (resetBtn) {
+      let resetArmed = false;
+      let resetTimer = null;
+      const defaultLabel = resetBtn.textContent;
+
+      const disarmReset = () => {
+        resetArmed = false;
+        if (resetTimer) {
+          clearTimeout(resetTimer);
+          resetTimer = null;
+        }
+        resetBtn.textContent = defaultLabel;
+        resetBtn.classList.remove("btn--danger");
+        resetBtn.classList.add("btn--danger-outline");
+      };
+
+      resetBtn.addEventListener("click", () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.textContent = "Нажмите ещё раз для сброса";
+          resetBtn.classList.remove("btn--danger-outline");
+          resetBtn.classList.add("btn--danger");
+          resetTimer = setTimeout(disarmReset, 4000);
+          return;
+        }
+        disarmReset();
+        State.resetAllDefaults();
+        if (window.ShakhApp.resetFilterControls) window.ShakhApp.resetFilterControls();
+        Store.renderAll();
+        updateOrdersBadge();
+        renderAdminTabs();
+        renderAdminBody();
+        State.showToast("Все настройки сброшены по умолчанию");
+      });
+    }
+  }
+
+  window.ShakhApp.Admin = {
+    openAdmin,
+    renderAdminBody,
+    renderAdminTabs,
+    updateOrdersBadge,
+    initAdminEvents
+  };
+})();
+
+
+/* === js\main.js === */
+(function () {
+  window.ShakhApp = window.ShakhApp || {};
+
+  function openOverlay(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+    document.body.classList.add("has-overlay");
+  }
+
+  function closeOverlay(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    const anyOpen = Array.from(document.querySelectorAll(".overlay")).some((ov) => !ov.hidden);
+    if (!anyOpen) {
+      document.body.classList.remove("has-overlay");
+    }
+  }
+
+  function closeTopOverlay() {
+    const openList = Array.from(document.querySelectorAll(".overlay")).filter((ov) => !ov.hidden);
+    if (openList.length > 0) {
+      closeOverlay(openList[openList.length - 1].id);
+    }
+  }
+
+  window.ShakhApp.openOverlay = openOverlay;
+  window.ShakhApp.closeOverlay = closeOverlay;
+
+  function initApp() {
+    const State = window.ShakhApp.State;
+    const Store = window.ShakhApp.Store;
+    const Admin = window.ShakhApp.Admin;
+
+    const initialState = State.loadState();
+    State.applyThemeToDOM(initialState.theme.colors);
+    Store.renderAll();
+    Admin.initAdminEvents();
+    Admin.updateOrdersBadge();
+
+    // Поиск в шапке
+    const searchInput = document.getElementById("catalog-search");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const discountCheckbox = document.getElementById("discount-only-checkbox");
+    const sortSelect = document.getElementById("sort-select");
+
+    window.ShakhApp.resetFilterControls = () => {
+      if (searchInput) searchInput.value = "";
+      if (clearSearchBtn) clearSearchBtn.hidden = true;
+      if (discountCheckbox) discountCheckbox.checked = false;
+      if (sortSelect) sortSelect.value = "default";
+    };
+
+    if (searchInput && clearSearchBtn) {
+      searchInput.addEventListener("input", () => {
+        State.getState().ui.search = searchInput.value;
+        clearSearchBtn.hidden = !searchInput.value;
+        Store.renderCatalog();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        State.getState().ui.search = "";
+        clearSearchBtn.hidden = true;
+        Store.renderCatalog();
+        searchInput.focus();
+      });
+    }
+
+    // Фильтр скидок и сортировка
+    if (discountCheckbox) {
+      discountCheckbox.addEventListener("change", () => {
+        State.getState().ui.onlyDiscount = discountCheckbox.checked;
+        Store.renderCatalog();
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        State.getState().ui.sortBy = sortSelect.value;
+        Store.renderCatalog();
+      });
+    }
+
+    // Сброс фильтров
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener("click", () => {
+        const ui = State.getState().ui;
+        ui.search = "";
+        ui.category = "all";
+        ui.onlyDiscount = false;
+        ui.sortBy = "default";
+        window.ShakhApp.resetFilterControls();
+        Store.renderCategoryFilters();
+        Store.renderCatalog();
+      });
+    }
+
+    // Открытие корзины и админки
+    const openCartBtn = document.getElementById("open-cart-btn");
+    if (openCartBtn) openCartBtn.addEventListener("click", Store.openCartDrawer);
+
+    const heroCartBtn = document.getElementById("hero-open-cart-btn");
+    if (heroCartBtn) heroCartBtn.addEventListener("click", Store.openCartDrawer);
+
+    const openAdminBtn = document.getElementById("open-admin-btn");
+    if (openAdminBtn) openAdminBtn.addEventListener("click", () => Admin.openAdmin("products"));
+
+    const footerAdminBtn = document.getElementById("footer-admin-btn");
+    if (footerAdminBtn) footerAdminBtn.addEventListener("click", () => Admin.openAdmin("products"));
+
+    // Закрытие оверлеев по кнопкам и фону
+    document.querySelectorAll("[data-close-overlay]").forEach((btn) => {
+      btn.addEventListener("click", () => closeOverlay(btn.getAttribute("data-close-overlay")));
+    });
+
+    document.querySelectorAll(".overlay").forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeOverlay(overlay.id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTopOverlay();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+
+  </script>
+</body>
+</html>
