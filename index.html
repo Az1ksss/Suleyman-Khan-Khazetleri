@@ -1246,11 +1246,74 @@ a {
   flex-wrap: wrap;
 }
 
+.branches-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.branch-search {
+  height: 40px;
+  width: 230px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.branch-search:focus {
+  border-color: var(--color-primary);
+}
+
 .branch-filter {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 4px;
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-alt);
+}
+
+.branch-row__phone {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.branch-row__phone:hover {
+  color: var(--color-primary);
+}
+
+.branch-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.branch-row__map {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.branch-row__map:hover {
+  color: var(--color-primary);
+}
+
+.branches-more-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
 }
 
 .branch-filter__item {
@@ -2666,7 +2729,7 @@ a {
       <div class="container hero__stage">
         <div class="hero__copy">
           <h1 class="hero__title" id="hero-title">Доставка лекарств из аптек «ШАХ» по Махачкале</h1>
-          <p class="hero__subtitle" id="hero-subtitle">Проверенные препараты из 35 филиалов города. Выбирайте пешего курьера, авто или срочное такси.</p>
+          <p class="hero__subtitle" id="hero-subtitle">Проверенные препараты из 36 филиалов города. Выбирайте пешего курьера, авто или срочное такси.</p>
           <div class="hero__action">
             <a href="#catalog" class="btn btn--hero">Открыть каталог</a>
           </div>
@@ -2799,7 +2862,7 @@ a {
             </div>
           </div>
 
-          <p class="bonus-pane__caption" id="brand-subtitle">Сеть аптек в Махачкале</p>
+          <p class="bonus-pane__caption" id="brand-subtitle">Сеть аптек в Махачкале · 36 филиалов</p>
         </div>
       </div>
     </section>
@@ -2810,16 +2873,25 @@ a {
         <div class="branches-head">
           <div>
             <h2 class="section-title">Филиалы сети «ШАХ» в Махачкале</h2>
-            <p class="section-meta">Выберите ближайшую аптеку для быстрого самовывоза за 15 минут</p>
+            <p class="section-meta" id="branches-count-meta">36 официальных филиалов с координатами и режимом работы</p>
           </div>
 
-          <div class="branch-filter" role="radiogroup" aria-label="Фильтр филиалов">
-            <button type="button" class="branch-filter__item is-active" data-branch-filter="all">Все филиалы</button>
-            <button type="button" class="branch-filter__item" data-branch-filter="24h">Круглосуточные 24/7</button>
+          <div class="branches-tools">
+            <input type="search" id="branch-search-input" class="branch-search" placeholder="Поиск по улице или району..." autocomplete="off">
+            <div class="branch-filter" role="radiogroup" aria-label="Фильтр филиалов">
+              <button type="button" class="branch-filter__item is-active" data-branch-filter="all">Все</button>
+              <button type="button" class="branch-filter__item" data-branch-filter="24h">24/7</button>
+              <button type="button" class="branch-filter__item" data-branch-filter="Советский район">Советский</button>
+              <button type="button" class="branch-filter__item" data-branch-filter="Кировский район">Кировский</button>
+              <button type="button" class="branch-filter__item" data-branch-filter="Ленинский район">Ленинский</button>
+            </div>
           </div>
         </div>
 
         <div class="branch-list" id="branches-grid"></div>
+        <div class="branches-more-wrap" id="branches-more-wrap" hidden>
+          <button type="button" class="btn btn--secondary" id="branches-show-all-btn">Показать все филиалы</button>
+        </div>
       </div>
     </section>
   </main>
@@ -2950,12 +3022,12 @@ a {
   const DEFAULTS = {
     siteContent: {
       brandName: "Аптека ШАХ",
-      brandSubtitle: "Сеть аптек в Махачкале · более 35 филиалов",
+      brandSubtitle: "Сеть аптек в Махачкале · 36 филиалов",
       promoText: "Оплачивайте до 50% покупки накопленными бонусами во всех аптеках сети и при заказе курьером.",
       city: "г. Махачкала",
       phone: "+7 (917) 170-00-08",
       heroTitle: "Доставка лекарств из аптек «ШАХ» по Махачкале",
-      heroSubtitle: "Проверенные препараты из 35 филиалов города. Выбирайте пешего курьера, авто или срочное такси.",
+      heroSubtitle: "Проверенные препараты из 36 филиалов города. Выбирайте пешего курьера, авто или срочное такси.",
       catalogTitle: "Каталог препаратов",
       cartButtonLabel: "Корзина",
       footerNote: "© 2026 Сеть аптек «ШАХ», г. Махачкала. Имеются противопоказания, необходима консультация специалиста."
@@ -3001,61 +3073,367 @@ a {
     ],
 
     branches: [
-      {
-        id: "br-1",
-        address: "ул. Магомеда Ярагского, д. 77А",
-        hours: "Круглосуточно 24/7",
-        is24h: true,
-        district: "Советский р-н",
-        lat: 42.962815,
-        lon: 47.498178
-      },
-      {
-        id: "br-2",
-        address: "пр-кт А. Акушинского, д. 52",
-        hours: "Ежедневно 08:00-22:00",
-        is24h: false,
-        district: "Кировский р-н",
-        lat: 42.980963,
-        lon: 47.458859
-      },
-      {
-        id: "br-3",
-        address: "ул. Магомета Гаджиева, д. 212А",
-        hours: "Круглосуточно 24/7",
-        is24h: true,
-        district: "Кировский р-н",
-        lat: 42.996691,
-        lon: 47.461401
-      },
-      {
-        id: "br-4",
-        address: "ул. Дежнева, д. 1В",
-        hours: "Ежедневно 08:00-22:00",
-        is24h: false,
-        district: "1-я Махачкала",
-        lat: 43.003812,
-        lon: 47.445779
-      },
-      {
-        id: "br-5",
-        address: "ул. Абдулхакима Исмаилова, д. 59",
-        hours: "Ежедневно 08:00-22:00",
-        is24h: false,
-        district: "Центр",
-        lat: 42.971425,
-        lon: 47.480733
-      },
-      {
-        id: "br-6",
-        address: "пр-кт Насрутдинова, д. 24",
-        hours: "Круглосуточно 24/7",
-        is24h: true,
-        district: "Редукторный пос.",
-        lat: 42.95082,
-        lon: 47.54721
-      }
-    ],
+    {
+        "id":  "br-1815",
+        "address":  "ул. Магомеда Ярагского, д. 77А",
+        "hours":  "Круглосуточно 24/7",
+        "is24h":  true,
+        "district":  "Советский район",
+        "phone":  "+7 (937) 509-90-44",
+        "lat":  42.962893,
+        "lon":  47.498114
+    },
+    {
+        "id":  "br-121",
+        "address":  "Аэропортовское шоссе, 2в",
+        "hours":  "Круглосуточно 24/7",
+        "is24h":  true,
+        "district":  "Ленинский район",
+        "phone":  "+7 (988) 590-19-16",
+        "lat":  42.9125,
+        "lon":  47.5415
+    },
+    {
+        "id":  "br-1790",
+        "address":  "пр-кт Насрутдинова, д. 2",
+        "hours":  "Круглосуточно 24/7",
+        "is24h":  true,
+        "district":  "Ленинский район",
+        "phone":  "+7 (927) 577-05-51",
+        "lat":  42.949653,
+        "lon":  47.566003
+    },
+    {
+        "id":  "br-115",
+        "address":  "ул. им. Абдулхакима Исмаилова, 59",
+        "hours":  "Круглосуточно 24/7",
+        "is24h":  true,
+        "district":  "Советский район",
+        "phone":  "+7 (917) 170-28-18",
+        "lat":  42.971408,
+        "lon":  47.480712
+    },
+    {
+        "id":  "br-1817",
+        "address":  "ул. Магомеда Ярагского, д. 1",
+        "hours":  "Круглосуточно 24/7",
+        "is24h":  true,
+        "district":  "Советский район",
+        "phone":  "+7 (937) 829-98-44",
+        "lat":  42.979864,
+        "lon":  47.517159
+    },
+    {
+        "id":  "br-118",
+        "address":  "пгт. Ленинкент, ул. Совхозная, 6",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-14-10",
+        "lat":  42.970824,
+        "lon":  47.357044
+    },
+    {
+        "id":  "br-1778",
+        "address":  "пгт. Шамхал, ул. Ленина, зд. 52",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (937) 503-08-20",
+        "lat":  43.064333,
+        "lon":  47.337748
+    },
+    {
+        "id":  "br-1716",
+        "address":  "пр. Али-Гаджи Акушинского, 116",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (917) 170-53-10",
+        "lat":  42.984316,
+        "lon":  47.47456
+    },
+    {
+        "id":  "br-137",
+        "address":  "пр. Али-Гаджи Акушинского, 52",
+        "hours":  "Ежедневно 08:00-24:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-20-51",
+        "lat":  42.980964,
+        "lon":  47.458906
+    },
+    {
+        "id":  "br-1838",
+        "address":  "пр-кт Али-Гаджи Акушинского, д. 180",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (937) 509-96-44",
+        "lat":  42.973404,
+        "lon":  47.42528
+    },
+    {
+        "id":  "br-120",
+        "address":  "пр-кт Али-Гаджи Акушинского, д. 335",
+        "hours":  "Ежедневно 08:00-24:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-19-59",
+        "lat":  42.971735,
+        "lon":  47.420186
+    },
+    {
+        "id":  "br-1789",
+        "address":  "пр-кт Али-Гаджи Акушинского, д. 6",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (937) 503-65-68",
+        "lat":  42.983344,
+        "lon":  47.468659
+    },
+    {
+        "id":  "br-22",
+        "address":  "ул. Дежнева, д. 1В",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (917) 080-56-01",
+        "lat":  43.00388,
+        "lon":  47.445927
+    },
+    {
+        "id":  "br-125",
+        "address":  "ул. Керимова, д. 14",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-16-50",
+        "lat":  42.995345,
+        "lon":  47.456219
+    },
+    {
+        "id":  "br-138",
+        "address":  "ул. М. Гаджиева, 212 а",
+        "hours":  "Ежедневно 08:00-20:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-19-58",
+        "lat":  42.99678,
+        "lon":  47.461938
+    },
+    {
+        "id":  "br-1814",
+        "address":  "ул. Магомедтагирова, д. 156",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (937) 759-55-95",
+        "lat":  42.987618,
+        "lon":  47.464187
+    },
+    {
+        "id":  "br-126",
+        "address":  "ул. Магомедтагирова, д. 161 ж",
+        "hours":  "Ежедневно 07:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-20-16",
+        "lat":  42.984651,
+        "lon":  47.469063
+    },
+    {
+        "id":  "br-1748",
+        "address":  "ул. Магомета Гаджиева, д. 73",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (988) 590-19-53",
+        "lat":  42.990204,
+        "lon":  47.484585
+    },
+    {
+        "id":  "br-1761",
+        "address":  "ул. Мирзабекова, д. 55а",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Кировский район",
+        "phone":  "+7 (989) 790-02-37",
+        "lat":  42.987926,
+        "lon":  47.500286
+    },
+    {
+        "id":  "br-1829",
+        "address":  "мкр ТЗБ, ул. Ильясова, д. 63",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (937) 829-93-44",
+        "lat":  42.928934,
+        "lon":  47.560988
+    },
+    {
+        "id":  "br-123",
+        "address":  "пр. И. Шамиля, 90А",
+        "hours":  "Ежедневно 08:00-23:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (988) 590-21-08",
+        "lat":  42.950073,
+        "lon":  47.52475
+    },
+    {
+        "id":  "br-128",
+        "address":  "пр. Петра I, 49 а",
+        "hours":  "Ежедневно 08:00-23:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (988) 590-19-76",
+        "lat":  42.962123,
+        "lon":  47.549865
+    },
+    {
+        "id":  "br-191",
+        "address":  "ул. Зои Космодемьянской, д. 54к",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (937) 759-26-55",
+        "lat":  42.945387,
+        "lon":  47.51071
+    },
+    {
+        "id":  "br-124",
+        "address":  "ул. И. Казака, 40 а",
+        "hours":  "Ежедневно 09:00-20:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (988) 590-21-03",
+        "lat":  42.953937,
+        "lon":  47.519428
+    },
+    {
+        "id":  "br-1759",
+        "address":  "ул. Каримова, влд. 10а",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (989) 790-03-43",
+        "lat":  42.96152,
+        "lon":  47.555552
+    },
+    {
+        "id":  "br-29",
+        "address":  "ул. Олега Кошевого, д. 46",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Ленинский район",
+        "phone":  "+7 (917) 190-04-90",
+        "lat":  42.955116,
+        "lon":  47.510513
+    },
+    {
+        "id":  "br-35",
+        "address":  "пр. Амет-хана Султана, 4Г",
+        "hours":  "Ежедневно 08:00-24:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-11-03",
+        "lat":  42.928891,
+        "lon":  47.519658
+    },
+    {
+        "id":  "br-119",
+        "address":  "ул. А. Абубакарова, д. 96",
+        "hours":  "Ежедневно 08:00-21:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-12-41",
+        "lat":  42.978978,
+        "lon":  47.501565
+    },
+    {
+        "id":  "br-131",
+        "address":  "ул. Абдулхакима Исмаилова, 6",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-20-27",
+        "lat":  42.969009,
+        "lon":  47.486359
+    },
+    {
+        "id":  "br-34",
+        "address":  "ул. Гагарина, д. 70А",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 595-01-69",
+        "lat":  42.955555,
+        "lon":  47.50443
+    },
+    {
+        "id":  "br-113",
+        "address":  "ул. Газопроводная, 3в",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (917) 170-26-06",
+        "lat":  42.961868,
+        "lon":  47.415431
+    },
+    {
+        "id":  "br-122",
+        "address":  "ул. Гамида Далгата, 15",
+        "hours":  "Ежедневно 08:00-24:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (927) 077-05-58",
+        "lat":  42.979385,
+        "lon":  47.503464
+    },
+    {
+        "id":  "br-97",
+        "address":  "ул. Коркмасова, д. 16",
+        "hours":  "Ежедневно 08:00-22:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (917) 170-22-67",
+        "lat":  42.981733,
+        "lon":  47.497657
+    },
+    {
+        "id":  "br-139",
+        "address":  "ул. Мичурина, 64",
+        "hours":  "Ежедневно 08:00-20:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-19-09",
+        "lat":  42.97671,
+        "lon":  47.491359
+    },
+    {
+        "id":  "br-129",
+        "address":  "ул. Ташкентская, 13",
+        "hours":  "Ежедневно 08:00-21:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-19-14",
+        "lat":  42.972114,
+        "lon":  47.482771
+    },
+    {
+        "id":  "br-130",
+        "address":  "ул. Шихсаидова, 43 а",
+        "hours":  "Ежедневно 08:00-21:00",
+        "is24h":  false,
+        "district":  "Советский район",
+        "phone":  "+7 (988) 590-19-17",
+        "lat":  42.977642,
+        "lon":  47.485797
+    }
+],
 
     categories: [
       "Обезболивающие",
@@ -3734,6 +4112,8 @@ a {
         onlyDiscount: false,
         sortBy: "default",
         branchFilter: "all",
+        branchSearch: "",
+        showAllBranches: false,
         selectedDeliveryId: DEFAULTS.deliveryOptions[0].id,
         selectedBranchId: DEFAULTS.branches[0].id,
         selectedBranchAddress: DEFAULTS.branches[0].address,
@@ -4537,24 +4917,78 @@ a {
 
   function renderBranches() {
     const list = document.getElementById("branches-grid");
+    const countMeta = document.getElementById("branches-count-meta");
+    const moreWrap = document.getElementById("branches-more-wrap");
+    const moreBtn = document.getElementById("branches-show-all-btn");
     if (!list) return;
+
     const s = getState();
-    const branches = DEFAULTS.branches.filter((b) => s.ui.branchFilter === "all" || b.is24h);
+    const q = (s.ui.branchSearch || "").trim().toLowerCase();
     const dest = resolveAddressCoordsSync(s.ui.deliveryAddress);
 
-    list.innerHTML = branches.map((b) => {
-      const distText = dest
-        ? formatKm(Math.max(0.3, haversineKm(b.lat, b.lon, dest.lat, dest.lon) * 1.25)) + " от указанного адреса"
-        : "";
+    let branches = DEFAULTS.branches.filter((b) => {
+      if (s.ui.branchFilter === "24h" && !b.is24h) return false;
+      if (s.ui.branchFilter !== "all" && s.ui.branchFilter !== "24h" && b.district !== s.ui.branchFilter) return false;
+      if (q) {
+        const hay = (b.address + " " + b.district + " " + (b.phone || "") + " " + b.hours).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const withDist = branches.map((b) => ({
+      b,
+      distKm: dest ? Math.max(0.3, haversineKm(b.lat, b.lon, dest.lat, dest.lon) * 1.25) : null
+    }));
+
+    if (dest) {
+      withDist.sort((a, b) => a.distKm - b.distKm);
+    }
+
+    const totalMatches = withDist.length;
+    const isExpanded = s.ui.showAllBranches || Boolean(q) || s.ui.branchFilter !== "all";
+    const visible = isExpanded ? withDist : withDist.slice(0, 8);
+
+    if (countMeta) {
+      const cnt24 = DEFAULTS.branches.filter((b) => b.is24h).length;
+      countMeta.textContent = "Показано: " + visible.length + " из " + totalMatches + " (всего в Махачкале: " + DEFAULTS.branches.length + ", круглосуточных: " + cnt24 + ")";
+    }
+
+    if (moreWrap && moreBtn) {
+      if (!isExpanded && totalMatches > visible.length) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = "Показать все " + totalMatches + " филиалов";
+      } else if (s.ui.showAllBranches && !q && s.ui.branchFilter === "all" && totalMatches > 8) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = "Свернуть до 8 ближайших";
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+
+    if (visible.length === 0) {
+      list.innerHTML = '<div class="empty-state"><h3>Филиалы не найдены</h3><p>Попробуйте ввести другую улицу или переключить район.</p></div>';
+      return;
+    }
+
+    list.innerHTML = visible.map(({ b, distKm }) => {
+      const distText = distKm !== null ? formatKm(distKm) + " от указанного адреса" : "";
       const isCurrent = s.ui.selectedBranchId === b.id;
+      const telHref = b.phone ? "tel:" + b.phone.replace(/[^\d+]/g, "") : "";
+      const mapUrl = "https://2gis.ru/makhachkala/search/" + encodeURIComponent("Аптека Шах " + b.address);
       return (
         '<div class="branch-row">' +
           '<div class="branch-row__address">' + escapeHtml(b.address) +
             (distText ? '<span class="branch-row__dist">' + escapeHtml(distText) + '</span>' : '') +
           '</div>' +
-          '<div class="branch-row__district">' + escapeHtml(b.district) + '</div>' +
+          '<div class="branch-row__district">' + escapeHtml(b.district) +
+            (b.phone ? '<a href="' + escapeHtml(telHref) + '" class="branch-row__phone">' + escapeHtml(b.phone) + '</a>' : '') +
+          '</div>' +
           '<div class="branch-row__hours' + (b.is24h ? ' is-24h' : '') + '">' + escapeHtml(b.hours) + '</div>' +
-          '<div><button type="button" class="btn ' + (isCurrent ? 'btn--primary' : 'btn--secondary') + ' btn--compact" data-pickup-branch-id="' + escapeHtml(b.id) + '">' + (isCurrent ? 'Выбран филиал' : 'Выбрать филиал') + '</button></div>' +
+          '<div class="branch-row__actions">' +
+            '<a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener" class="branch-row__map" title="Открыть в 2ГИС">2ГИС ↗</a>' +
+            '<button type="button" class="btn ' + (isCurrent ? 'btn--primary' : 'btn--secondary') + ' btn--compact" data-pickup-branch-id="' + escapeHtml(b.id) + '">' + (isCurrent ? 'Выбран' : 'Выбрать') + '</button>' +
+          '</div>' +
         '</div>'
       );
     }).join("");
@@ -6155,7 +6589,24 @@ a {
     const calcOpenCartBtn = document.getElementById("calc-open-cart-btn");
     if (calcOpenCartBtn) calcOpenCartBtn.addEventListener("click", openCartDrawer);
 
-    // Фильтр филиалов
+    // Фильтр, поиск и разворот списка филиалов
+    const branchSearchInput = document.getElementById("branch-search-input");
+    if (branchSearchInput) {
+      branchSearchInput.addEventListener("input", () => {
+        getState().ui.branchSearch = branchSearchInput.value;
+        renderBranches();
+      });
+    }
+
+    const branchesShowAllBtn = document.getElementById("branches-show-all-btn");
+    if (branchesShowAllBtn) {
+      branchesShowAllBtn.addEventListener("click", () => {
+        const ui = getState().ui;
+        ui.showAllBranches = !ui.showAllBranches;
+        renderBranches();
+      });
+    }
+
     document.querySelectorAll("[data-branch-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         getState().ui.branchFilter = btn.getAttribute("data-branch-filter");
