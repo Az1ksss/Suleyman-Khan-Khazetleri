@@ -978,6 +978,80 @@ a {
   align-items: center;
 }
 
+.calc-route-inputs {
+  margin-top: 22px;
+}
+
+.calc-route-inputs .field input[type="text"],
+.calc-route-inputs .field select {
+  background-color: var(--color-surface);
+}
+
+.route-hint {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.route-hint__btn {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route-hint__btn:hover {
+  color: var(--color-primary-hover);
+}
+
+.checkout-route-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-alt);
+  border-left: 3px solid var(--color-primary);
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.checkout-route-box__main {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-route-box__sub {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-route-box__warn {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.branch-row__dist {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .segmented-courier {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1336,6 +1410,82 @@ a {
   right: 18px;
 }
 
+.auth-modal {
+  width: min(440px, 100%);
+  padding: 30px;
+}
+
+.auth-modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.auth-modal__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.auth-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.auth-modal__desc {
+  margin: 8px 0 22px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  width: 100%;
+  padding: 11px 92px 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  outline: none;
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.password-wrap input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.password-toggle:hover {
+  color: var(--color-primary);
+}
+
 .product-detail {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -1643,6 +1793,7 @@ a {
 .field input[type="tel"],
 .field input[type="url"],
 .field input[type="number"],
+.field input[type="password"],
 .field select,
 .field textarea {
   width: 100%;
@@ -2589,8 +2740,21 @@ a {
     <section class="section section--tinted" id="delivery-bonus">
       <div class="container editorial-split">
         <div class="calc-pane reveal-on-scroll">
-          <h2 class="section-title">Рассчитайте время доставки и бонусы</h2>
-          <p class="section-lead">Выберите способ доставки и примерную сумму заказа. Итоговая стоимость курьера сразу подставится в корзину.</p>
+          <h2 class="section-title">Точное время пути, доставка и бонусы</h2>
+          <p class="section-lead">Выберите филиал «ШАХ», укажите адрес в Махачкале и способ доставки. Сайт рассчитает расстояние, время в пути и ориентировочное прибытие.</p>
+
+          <div class="calc-route-inputs form-row-2">
+            <div class="field">
+              <label for="calc-branch-select">Филиал отправки</label>
+              <select id="calc-branch-select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-address-input">Адрес доставки в Махачкале</label>
+              <input type="text" id="calc-address-input" list="makhachkala-addresses" placeholder="Улица, дом или ориентир..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="route-hint" id="calc-nearest-hint" hidden></div>
 
           <div class="segmented-courier" id="calc-courier-selector" role="radiogroup" aria-label="Выбор курьера в калькуляторе"></div>
 
@@ -2605,7 +2769,7 @@ a {
           <div class="calc-ledger" id="calc-ledger"></div>
 
           <div class="calc-pane__cta">
-            <button type="button" class="btn btn--primary" id="calc-open-cart-btn">Оформить с выбранным курьером</button>
+            <button type="button" class="btn btn--primary" id="calc-open-cart-btn">Оформить с этим маршрутом</button>
           </div>
         </div>
 
@@ -2713,6 +2877,7 @@ a {
             <input type="file" id="admin-import-input" accept="application/json,.json" hidden>
           </label>
           <button type="button" class="btn btn--danger-outline btn--compact" id="admin-reset-all-btn">Сбросить всё</button>
+          <button type="button" class="btn btn--secondary btn--compact" id="admin-logout-btn">Выйти</button>
           <button type="button" class="modal__close" data-close-overlay="admin-modal" aria-label="Закрыть">&times;</button>
         </div>
       </div>
@@ -2729,6 +2894,48 @@ a {
       <div class="admin-shell__body" id="admin-body"></div>
     </div>
   </div>
+
+  <!-- Окно входа в админ-панель (пароль проверяется по солёному SHA-256 хешу) -->
+  <div class="overlay" id="admin-auth-modal" hidden>
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">
+      <button type="button" class="modal__close auth-modal__close" data-close-overlay="admin-auth-modal" aria-label="Закрыть">&times;</button>
+      <div class="auth-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="auth-modal__title" id="admin-auth-title">Вход в админ-панель</h2>
+      <p class="auth-modal__desc">Введите пароль администратора для управления товарами, ценами, темами и заказами.</p>
+      <form id="admin-auth-form" class="form-stack" autocomplete="off">
+        <div class="field">
+          <label for="admin-password-input">Пароль администратора</label>
+          <div class="password-wrap">
+            <input type="password" id="admin-password-input" name="password" placeholder="Введите пароль..." autocomplete="current-password" required>
+            <button type="button" class="password-toggle" id="admin-password-toggle" aria-label="Показать пароль">Показать</button>
+          </div>
+        </div>
+        <p class="form-error" id="admin-auth-error" hidden></p>
+        <button type="submit" class="btn btn--primary btn--full" id="admin-auth-submit">Войти в панель</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Подсказки популярных адресов Махачкалы -->
+  <datalist id="makhachkala-addresses">
+    <option value="пр-кт Расула Гамзатова, д. 18">
+    <option value="пр-кт Петра I, д. 42">
+    <option value="пр-кт Имама Шамиля, д. 55">
+    <option value="ул. Коркмасова, д. 14">
+    <option value="ул. Магомеда Ярагского, д. 30">
+    <option value="ул. Казбекова, д. 160">
+    <option value="пр-кт Амет-Хана Султана, д. 12">
+    <option value="ДГУ, ул. Магомета Гаджиева, д. 43А">
+    <option value="ул. Лаптиева, д. 55 (Редукторный)">
+    <option value="пр-кт Насрутдинова, д. 35">
+    <option value="ул. Дахадаева, д. 40">
+    <option value="Семендер, ул. Центральная, д. 10">
+  </datalist>
 
   <!-- Уведомления -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
@@ -2799,35 +3006,54 @@ a {
         address: "ул. Магомеда Ярагского, д. 77А",
         hours: "Круглосуточно 24/7",
         is24h: true,
-        district: "Советский р-н"
+        district: "Советский р-н",
+        lat: 42.962815,
+        lon: 47.498178
       },
       {
         id: "br-2",
         address: "пр-кт А. Акушинского, д. 52",
         hours: "Ежедневно 08:00-22:00",
         is24h: false,
-        district: "Кировский р-н"
+        district: "Кировский р-н",
+        lat: 42.980963,
+        lon: 47.458859
       },
       {
         id: "br-3",
         address: "ул. Магомета Гаджиева, д. 212А",
         hours: "Круглосуточно 24/7",
         is24h: true,
-        district: "Ленинский р-н"
+        district: "Кировский р-н",
+        lat: 42.996691,
+        lon: 47.461401
       },
       {
         id: "br-4",
         address: "ул. Дежнева, д. 1В",
         hours: "Ежедневно 08:00-22:00",
         is24h: false,
-        district: "Редукторный пос."
+        district: "1-я Махачкала",
+        lat: 43.003812,
+        lon: 47.445779
       },
       {
         id: "br-5",
         address: "ул. Абдулхакима Исмаилова, д. 59",
         hours: "Ежедневно 08:00-22:00",
         is24h: false,
-        district: "Центр"
+        district: "Центр",
+        lat: 42.971425,
+        lon: 47.480733
+      },
+      {
+        id: "br-6",
+        address: "пр-кт Насрутдинова, д. 24",
+        hours: "Круглосуточно 24/7",
+        is24h: true,
+        district: "Редукторный пос.",
+        lat: 42.95082,
+        lon: 47.54721
       }
     ],
 
@@ -3509,7 +3735,9 @@ a {
         sortBy: "default",
         branchFilter: "all",
         selectedDeliveryId: DEFAULTS.deliveryOptions[0].id,
+        selectedBranchId: DEFAULTS.branches[0].id,
         selectedBranchAddress: DEFAULTS.branches[0].address,
+        deliveryAddress: "пр-кт Расула Гамзатова, д. 18",
         useBonusDiscount: false,
         calcAmount: 1500,
         adminTab: "products",
@@ -3617,6 +3845,314 @@ a {
   }
 
   /* ===========================================================
+     2.5. ДВИЖОК РАСЧЁТА МАРШРУТА И ТОЧНОГО ВРЕМЕНИ ПО МАХАЧКАЛЕ
+     =========================================================== */
+  const MAKHACHKALA_PLACES = [
+    { keys: ["гамзатова", "ленина"], name: "пр-кт Расула Гамзатова", lat: 42.9815, lon: 47.5045, lat2: 42.9742, lon2: 47.5210, maxHouse: 120 },
+    { keys: ["ярагского", "26 бакинских"], name: "ул. Магомеда Ярагского", lat: 42.9765, lon: 47.5150, lat2: 42.9535, lon2: 47.4840, maxHouse: 140 },
+    { keys: ["шамиля", "имама шамиля", "калинина"], name: "пр-кт Имама Шамиля", lat: 42.9826, lon: 47.4728, lat2: 42.9540, lon2: 47.5175, maxHouse: 110 },
+    { keys: ["акушинского"], name: "пр-кт Акушинского", lat: 42.9745, lon: 47.4770, lat2: 43.0055, lon2: 47.4310, maxHouse: 350 },
+    { keys: ["петра", "петра 1", "петра i", "петра первого"], name: "пр-кт Петра I", lat: 42.9749, lon: 47.5229, lat2: 42.9538, lon2: 47.5545, maxHouse: 120 },
+    { keys: ["насрутдинова"], name: "пр-кт Насрутдинова", lat: 42.9562, lon: 47.5420, lat2: 42.9270, lon2: 47.5760, maxHouse: 180 },
+    { keys: ["гаджиева", "магомета гаджиева", "дгу"], name: "ул. Магомета Гаджиева", lat: 42.9752, lon: 47.5020, lat2: 42.9990, lon2: 47.4580, maxHouse: 230 },
+    { keys: ["исмаилова", "энгельса"], name: "ул. Абдулхакима Исмаилова", lat: 42.9760, lon: 47.4830, lat2: 42.9590, lon2: 47.4980, maxHouse: 110 },
+    { keys: ["дежнева", "дежнёва"], name: "ул. Дежнева", lat: 43.0038, lon: 47.4458, lat2: 43.0065, lon2: 47.4510, maxHouse: 60 },
+    { keys: ["амет-хана", "аметхана", "султана"], name: "пр-кт Амет-Хана Султана", lat: 42.9595, lon: 47.4990, lat2: 42.9310, lon2: 47.5210, maxHouse: 140 },
+    { keys: ["гамидова"], name: "пр-кт Гамидова", lat: 42.9735, lon: 47.5100, lat2: 42.9510, lon2: 47.5085, maxHouse: 90 },
+    { keys: ["коркмасова", "советская"], name: "ул. Коркмасова", lat: 42.9798, lon: 47.5085, lat2: 42.9710, lon2: 47.5190, maxHouse: 90 },
+    { keys: ["дахадаева"], name: "ул. Дахадаева", lat: 42.9802, lon: 47.5030, lat2: 42.9675, lon2: 47.5160, maxHouse: 130 },
+    { keys: ["буйнакского"], name: "ул. Буйнакского", lat: 42.9835, lon: 47.5090, lat2: 42.9765, lon2: 47.5230, maxHouse: 70 },
+    { keys: ["батырая"], name: "ул. Батырая", lat: 42.9755, lon: 47.5040, lat2: 42.9640, lon2: 47.5190, maxHouse: 140 },
+    { keys: ["толстого", "льва толстого"], name: "ул. Толстого", lat: 42.9740, lon: 47.4950, lat2: 42.9635, lon2: 47.5120, maxHouse: 90 },
+    { keys: ["даниялова", "маркова"], name: "ул. Даниялова", lat: 42.9810, lon: 47.5130, lat2: 42.9735, lon2: 47.5260, maxHouse: 100 },
+    { keys: ["лаптиева", "редукторный"], name: "Редукторный пос. / ул. Лаптиева", lat: 42.9585, lon: 47.5425, lat2: 42.9465, lon2: 47.5540, maxHouse: 90 },
+    { keys: ["казбекова", "сепараторный"], name: "ул. Казбекова / Сепараторный", lat: 42.9840, lon: 47.4760, lat2: 43.0040, lon2: 47.4540, maxHouse: 220 },
+    { keys: ["хизроева"], name: "ул. Хизроева", lat: 42.9690, lon: 47.4840, lat2: 42.9630, lon2: 47.4980, maxHouse: 80 },
+    { keys: ["бейбулатова"], name: "ул. Бейбулатова", lat: 42.9660, lon: 47.5210, lat2: 42.9595, lon2: 47.5340, maxHouse: 50 },
+    { keys: ["танкаева"], name: "ул. Танкаева", lat: 42.9765, lon: 47.4910, lat2: 42.9700, lon2: 47.4960, maxHouse: 80 },
+    { keys: ["котрова", "азиза алиева"], name: "ул. Азиза Алиева", lat: 42.9740, lon: 47.4880, lat2: 42.9685, lon2: 47.5030, maxHouse: 80 },
+    { keys: ["кошевого", "олега кошевого"], name: "ул. Олега Кошевого", lat: 42.9560, lon: 47.5250, lat2: 42.9510, lon2: 47.5370, maxHouse: 70 },
+    { keys: ["пушкина"], name: "ул. Пушкина", lat: 42.9785, lon: 47.5190, lat2: 42.9735, lon2: 47.5280, maxHouse: 60 },
+    { keys: ["малыгина", "чернышевского", "горького"], name: "Центр (Малыгина / Горького)", lat: 42.9775, lon: 47.5115 },
+    { keys: ["венгерских", "гайдара"], name: "ул. Гайдара Гаджиева", lat: 42.9720, lon: 47.4790 },
+    { keys: ["каммаева", "магомедтагирова"], name: "ул. Магомедтагирова / Каммаева", lat: 42.9940, lon: 47.4740 },
+    { keys: ["площадь", "цум", "центр", "дгму"], name: "Центр / Площадь Ленина", lat: 42.9815, lon: 47.5048 },
+    { keys: ["дгту"], name: "ДГТУ (пр-кт Шамиля, 70)", lat: 42.9592, lon: 47.5072 },
+    { keys: ["второй рынок", "2 рынок", "2-й рынок"], name: "Второй рынок", lat: 42.9728, lon: 47.5046 },
+    { keys: ["восточный рынок", "анжи базар"], name: "Восточный рынок / Анжи Базар", lat: 42.9522, lon: 47.5280 },
+    { keys: ["узбекгородок"], name: "Узбекгородок", lat: 42.9665, lon: 47.4865 },
+    { keys: ["вузовское"], name: "Вузовское озеро", lat: 42.9882, lon: 47.4695 },
+    { keys: ["березка", "пляж"], name: "Пляж Берёзка", lat: 42.9912, lon: 47.4935 },
+    { keys: ["северный автовокзал", "автовокзал"], name: "Северный автовокзал", lat: 43.0052, lon: 47.4375 },
+    { keys: ["южный автовокзал"], name: "Южный автовокзал", lat: 42.9365, lon: 47.5190 },
+    { keys: ["семендер"], name: "пос. Семендер", lat: 43.0020, lon: 47.4025 },
+    { keys: ["тарки"], name: "пос. Тарки", lat: 42.9485, lon: 47.4910 },
+    { keys: ["турали"], name: "мкр. Турали", lat: 42.9275, lon: 47.5715 },
+    { keys: ["ленинкент"], name: "пос. Ленинкент", lat: 42.9890, lon: 47.3720 },
+    { keys: ["каспийск"], name: "г. Каспийск", lat: 42.8850, lon: 47.6380 }
+  ];
+
+  const geoCache = {};
+  const osrmCache = {};
+  let geoDebounceTimer = null;
+
+  function getBranchById(branchId) {
+    return DEFAULTS.branches.find((b) => b.id === branchId) || DEFAULTS.branches[0];
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function extractHouseNumber(str) {
+    const m = String(str || "").match(/(?:д\.?|дом|№|\s)\s*(\d{1,3})/i);
+    if (m) return parseInt(m[1], 10);
+    const tail = String(str || "").match(/(\d{1,3})\s*[а-яa-z]?(?:,|\s|$)/i);
+    return tail ? parseInt(tail[1], 10) : null;
+  }
+
+  function deterministicHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function resolveAddressCoordsSync(rawAddress) {
+    const clean = String(rawAddress || "").trim();
+    if (clean.length < 3) return null;
+    const norm = clean.toLowerCase().replace(/ё/g, "е");
+
+    if (geoCache[norm] && geoCache[norm].source === "osm") {
+      return geoCache[norm];
+    }
+
+    const houseNum = extractHouseNumber(clean);
+    for (let i = 0; i < MAKHACHKALA_PLACES.length; i++) {
+      const place = MAKHACHKALA_PLACES[i];
+      for (let k = 0; k < place.keys.length; k++) {
+        if (norm.includes(place.keys[k])) {
+          let lat = place.lat;
+          let lon = place.lon;
+          if (typeof place.lat2 === "number" && typeof place.lon2 === "number") {
+            const ratio = houseNum && place.maxHouse
+              ? clamp(houseNum / place.maxHouse, 0.05, 0.98)
+              : 0.45;
+            lat = place.lat + (place.lat2 - place.lat) * ratio;
+            lon = place.lon + (place.lon2 - place.lon) * ratio;
+          }
+          return { lat, lon, label: place.name, source: "local", exactStreet: true };
+        }
+      }
+    }
+
+    // Детерминированная точка в пределах Махачкалы для неизвестного названия улицы (пока геокодер уточняет)
+    const h = deterministicHash(norm);
+    const lat = 42.952 + ((h % 1000) / 1000) * 0.048;
+    const lon = 47.452 + (((Math.floor(h / 1000)) % 1000) / 1000) * 0.092;
+    return { lat, lon, label: clean, source: "approx", exactStreet: false };
+  }
+
+  function formatKm(km) {
+    return (Math.round(km * 10) / 10).toFixed(1).replace(".", ",") + " км";
+  }
+
+  function formatClockEta(minutesFromNow) {
+    const d = new Date(Date.now() + minutesFromNow * 60000);
+    const pad = (n) => String(n).padStart(2, "0");
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function computeSingleRoute(branch, destCoords, deliveryId) {
+    if (!branch || !destCoords) return null;
+    const airKm = haversineKm(branch.lat, branch.lon, destCoords.lat, destCoords.lon);
+    const osrmMode = deliveryId === "foot" ? "foot" : "driving";
+    const osrmKey = branch.id + "|" + osrmMode + "|" + destCoords.lat.toFixed(4) + "," + destCoords.lon.toFixed(4);
+    const osrmHit = osrmCache[osrmKey];
+
+    let distanceKm;
+    let precisionLabel;
+    if (osrmHit && typeof osrmHit.distanceKm === "number") {
+      distanceKm = Math.max(0.2, osrmHit.distanceKm);
+      precisionLabel = "по дорогам Махачкалы";
+    } else {
+      const detour = deliveryId === "foot" ? 1.18 : 1.28;
+      distanceKm = Math.max(0.3, airKm * detour);
+      precisionLabel = destCoords.source === "osm" ? "по карте Махачкалы" : "расчёт по карте Махачкалы";
+    }
+
+    let prepMin = 6;
+    let travelMin = 0;
+
+    if (deliveryId === "pickup") {
+      prepMin = 12;
+      travelMin = Math.max(3, Math.round(distanceKm * 12.5));
+      return {
+        valid: true,
+        branch,
+        distanceKm,
+        prepMin,
+        travelMin,
+        totalMin: prepMin,
+        etaClock: formatClockEta(prepMin),
+        formattedEta: "Готов за " + prepMin + " мин",
+        precisionLabel,
+        walkWarning: false
+      };
+    }
+
+    if (deliveryId === "foot") {
+      prepMin = 6;
+      travelMin = osrmHit && osrmHit.durationMin
+        ? Math.max(4, Math.round(osrmHit.durationMin))
+        : Math.max(4, Math.round(distanceKm * 12.5)); // 4.8 км/ч
+    } else if (deliveryId === "car") {
+      prepMin = 6;
+      const driveBase = osrmHit && osrmHit.durationMin
+        ? Math.round(osrmHit.durationMin * 1.22)
+        : Math.round(distanceKm * 2.73); // ~22 км/ч по городу
+      travelMin = Math.max(5, driveBase + 4); // +4 мин парковка/выдача
+    } else {
+      // taxi
+      prepMin = 5;
+      const taxiBase = osrmHit && osrmHit.durationMin
+        ? Math.round(osrmHit.durationMin * 1.05)
+        : Math.round(distanceKm * 1.88); // ~32 км/ч экспресс
+      travelMin = Math.max(4, taxiBase + 3); // +3 мин подача такси
+    }
+
+    const totalMin = prepMin + travelMin;
+    return {
+      valid: true,
+      branch,
+      distanceKm,
+      prepMin,
+      travelMin,
+      totalMin,
+      etaClock: formatClockEta(totalMin),
+      formattedEta: totalMin + " мин",
+      precisionLabel,
+      walkWarning: deliveryId === "foot" && distanceKm > 6.0
+    };
+  }
+
+  function calculateRouteFor(branchId, addressStr, deliveryId) {
+    const branch = getBranchById(branchId);
+    const dest = resolveAddressCoordsSync(addressStr);
+    if (!dest) {
+      return {
+        valid: false,
+        branch,
+        formattedEta: (getState().deliveryOptions.find((d) => d.id === deliveryId) || {}).eta || "15-40 мин"
+      };
+    }
+    const route = computeSingleRoute(branch, dest, deliveryId);
+
+    // Проверка, есть ли более близкий филиал «ШАХ»
+    let best = null;
+    DEFAULTS.branches.forEach((b) => {
+      const r = computeSingleRoute(b, dest, deliveryId);
+      if (!r) return;
+      if (!best || r.distanceKm < best.distanceKm) best = r;
+    });
+    if (best && best.branch.id !== branch.id) {
+      const savedMin = deliveryId === "pickup"
+        ? Math.max(0, route.travelMin - best.travelMin)
+        : Math.max(0, route.totalMin - best.totalMin);
+      if (savedMin >= 3 || route.distanceKm - best.distanceKm >= 0.6) {
+        route.nearestBranch = {
+          branch: best.branch,
+          distanceKm: best.distanceKm,
+          totalMin: best.totalMin,
+          savedMin
+        };
+      }
+    }
+    route.destCoords = dest;
+    return route;
+  }
+
+  function scheduleOnlineRouteRefinement() {
+    if (geoDebounceTimer) clearTimeout(geoDebounceTimer);
+    geoDebounceTimer = setTimeout(async () => {
+      const s = getState();
+      const addr = (s.ui.deliveryAddress || "").trim();
+      if (addr.length < 4) return;
+      const norm = addr.toLowerCase().replace(/ё/g, "е");
+
+      let dest = resolveAddressCoordsSync(addr);
+
+      // 1. Уточнение координат здания через OpenStreetMap Nominatim (если ещё не кэшировано)
+      if (!geoCache[norm] && typeof fetch === "function") {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3200);
+          const q = encodeURIComponent(addr + ", Махачкала, Дагестан");
+          const resp = await fetch(
+            "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&q=" + q,
+            { signal: ctrl.signal, headers: { Accept: "application/json" } }
+          );
+          clearTimeout(timer);
+          if (resp.ok) {
+            const list = await resp.json();
+            if (Array.isArray(list) && list[0]) {
+              const lat = parseFloat(list[0].lat);
+              const lon = parseFloat(list[0].lon);
+              // Проверяем, что точка действительно в районе Махачкалы/Каспийска
+              if (!Number.isNaN(lat) && !Number.isNaN(lon) && lat > 42.8 && lat < 43.15 && lon > 47.25 && lon < 47.75) {
+                geoCache[norm] = { lat, lon, label: addr, source: "osm", exactStreet: true };
+                dest = geoCache[norm];
+              }
+            }
+          }
+        } catch (err) {
+          // Офлайн или таймаут: спокойно используем локальный расчёт
+        }
+      }
+
+      // 2. Уточнение реальной длины маршрута по дорогам через OSRM
+      if (dest && typeof fetch === "function") {
+        const branch = getBranchById(s.ui.selectedBranchId);
+        const mode = s.ui.selectedDeliveryId === "foot" ? "foot" : "driving";
+        const osrmKey = branch.id + "|" + mode + "|" + dest.lat.toFixed(4) + "," + dest.lon.toFixed(4);
+        if (!osrmCache[osrmKey]) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 3200);
+            const url = "https://router.project-osrm.org/route/v1/" + mode + "/" +
+              branch.lon + "," + branch.lat + ";" + dest.lon + "," + dest.lat + "?overview=false";
+            const resp = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && data.routes && data.routes[0]) {
+                osrmCache[osrmKey] = {
+                  distanceKm: data.routes[0].distance / 1000,
+                  durationMin: data.routes[0].duration / 60
+                };
+              }
+            }
+          } catch (err) {
+            // Офлайн: локальный расчёт уже показан
+          }
+        }
+      }
+
+      updateAllRouteViews(true, true);
+    }, 650);
+  }
+
+  /* ===========================================================
      3. ВИТРИНА, КАЛЬКУЛЯТОР, ФИЛИАЛЫ И КОРЗИНА
      =========================================================== */
   function openOverlay(id) {
@@ -3684,8 +4220,31 @@ a {
     if (!document.getElementById("cart-drawer").hidden) {
       renderCartDrawer();
     }
+    scheduleOnlineRouteRefinement();
     if (notify) {
-      showToast("Выбран способ: " + found.name);
+      const route = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, found.id);
+      showToast("Выбрано: " + found.name + (route.valid ? " (" + route.formattedEta + ")" : ""));
+    }
+  }
+
+  function selectDispatchBranch(branchId, notify) {
+    const s = getState();
+    const b = getBranchById(branchId);
+    s.ui.selectedBranchId = b.id;
+    s.ui.selectedBranchAddress = b.address;
+    updateAllRouteViews(false, false);
+    scheduleOnlineRouteRefinement();
+    if (notify) {
+      showToast("Филиал отправки: " + b.address);
+    }
+  }
+
+  function updateAllRouteViews(skipCalcInput, skipCheckoutInput) {
+    renderHeroDelivery();
+    renderDeliveryCalculator(skipCalcInput);
+    renderBranches();
+    if (!document.getElementById("cart-drawer").hidden) {
+      updateCheckoutRouteUI(skipCheckoutInput);
     }
   }
 
@@ -3697,12 +4256,16 @@ a {
     dock.innerHTML = s.deliveryOptions.map((opt) => {
       const isSelected = opt.id === s.ui.selectedDeliveryId;
       const priceText = Number(opt.price) > 0 ? formatPrice(opt.price) : "Бесплатно";
+      const route = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, opt.id);
+      const etaDisplay = route.valid
+        ? (opt.id === "pickup" ? route.formattedEta : "~" + route.totalMin + " мин · " + formatKm(route.distanceKm))
+        : opt.eta;
       return (
         '<button type="button" class="dock-option' + (isSelected ? ' is-selected' : '') + '" role="radio" aria-checked="' + isSelected + '" data-dock-delivery="' + escapeHtml(opt.id) + '">' +
           '<span class="dock-option__icon" aria-hidden="true">' + getDeliveryIconSvg(opt.icon) + '</span>' +
           '<span class="dock-option__body">' +
             '<span class="dock-option__name">' + escapeHtml(opt.name) + '</span>' +
-            '<span class="dock-option__eta">' + escapeHtml(opt.eta) + '</span>' +
+            '<span class="dock-option__eta">' + escapeHtml(etaDisplay) + '</span>' +
           '</span>' +
           '<span class="dock-option__price">' + escapeHtml(priceText) + '</span>' +
         '</button>'
@@ -3716,11 +4279,14 @@ a {
     });
   }
 
-  function renderDeliveryCalculator() {
+  function renderDeliveryCalculator(skipAddressInput) {
     const seg = document.getElementById("calc-courier-selector");
     const ledger = document.getElementById("calc-ledger");
     const amountOut = document.getElementById("calc-order-amount");
     const range = document.getElementById("calc-order-range");
+    const branchSel = document.getElementById("calc-branch-select");
+    const addrInput = document.getElementById("calc-address-input");
+    const hintBox = document.getElementById("calc-nearest-hint");
     if (!seg || !ledger) return;
 
     const s = getState();
@@ -3729,14 +4295,46 @@ a {
     const deliveryCost = Math.max(0, Number(selected.price) || 0);
     const cashback = Math.round(orderAmt * 0.05);
     const maxBonusPay = Math.round(orderAmt * 0.5);
+    const route = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, selected.id);
+
+    if (branchSel) {
+      if (branchSel.options.length !== DEFAULTS.branches.length) {
+        branchSel.innerHTML = DEFAULTS.branches.map((b) => (
+          '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.address) + ' (' + escapeHtml(b.district) + ')</option>'
+        )).join("");
+      }
+      branchSel.value = s.ui.selectedBranchId;
+    }
+
+    if (addrInput && !skipAddressInput && document.activeElement !== addrInput) {
+      addrInput.value = s.ui.deliveryAddress || "";
+    }
+
+    if (hintBox) {
+      if (route.valid && route.nearestBranch) {
+        const nb = route.nearestBranch;
+        hintBox.hidden = false;
+        hintBox.innerHTML =
+          '<span>Ближе филиал <strong>' + escapeHtml(nb.branch.address) + '</strong> (' + formatKm(nb.distanceKm) + (nb.savedMin > 0 ? ', быстрее на ' + nb.savedMin + ' мин' : '') + ')</span>' +
+          '<button type="button" class="route-hint__btn" id="calc-switch-nearest">Выбрать его</button>';
+        const swBtn = document.getElementById("calc-switch-nearest");
+        if (swBtn) {
+          swBtn.addEventListener("click", () => selectDispatchBranch(nb.branch.id, true));
+        }
+      } else {
+        hintBox.hidden = true;
+      }
+    }
 
     if (range) range.value = String(orderAmt);
     if (amountOut) amountOut.textContent = formatPrice(orderAmt);
 
     seg.innerHTML = s.deliveryOptions.map((opt) => {
       const active = opt.id === selected.id ? " is-active" : "";
-      const shortName = opt.name.replace(" из аптеки", "").replace("Курьер на ", "На ");
-      return '<button type="button" class="seg-btn' + active + '" role="radio" aria-checked="' + Boolean(active) + '" data-calc-delivery="' + escapeHtml(opt.id) + '">' + escapeHtml(shortName) + '</button>';
+      const shortName = opt.name.replace(" из аптеки", "").replace("Курьер на ", "На ").replace(" курьер", "");
+      const rOpt = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, opt.id);
+      const minLabel = rOpt.valid ? (opt.id === "pickup" ? " · 12 мин" : " · " + rOpt.totalMin + " мин") : "";
+      return '<button type="button" class="seg-btn' + active + '" role="radio" aria-checked="' + Boolean(active) + '" data-calc-delivery="' + escapeHtml(opt.id) + '">' + escapeHtml(shortName + minLabel) + '</button>';
     }).join("");
 
     seg.querySelectorAll("[data-calc-delivery]").forEach((btn) => {
@@ -3745,11 +4343,27 @@ a {
       });
     });
 
+    let routeRowsHtml = "";
+    if (route.valid) {
+      if (selected.id === "pickup") {
+        routeRowsHtml =
+          '<div class="calc-ledger__row"><span>Филиал самовывоза</span><strong>' + escapeHtml(route.branch.address) + '</strong></div>' +
+          '<div class="calc-ledger__row calc-ledger__row--accent"><span>Готовность заказа</span><strong>За ' + route.prepMin + ' мин (к ' + route.etaClock + ') · ~' + route.travelMin + ' мин пешком (' + formatKm(route.distanceKm) + ')</strong></div>';
+      } else {
+        routeRowsHtml =
+          '<div class="calc-ledger__row"><span>Расстояние (' + escapeHtml(route.precisionLabel) + ')</span><strong>' + formatKm(route.distanceKm) + '</strong></div>' +
+          '<div class="calc-ledger__row calc-ledger__row--accent"><span>Точное время пути и сборки</span><strong>' + route.totalMin + ' мин (' + route.travelMin + ' мин в пути + ' + route.prepMin + ' мин сборка · к ' + route.etaClock + ')</strong></div>' +
+          (route.walkWarning ? '<div class="calc-ledger__row"><span class="checkout-route-box__warn">Дальний маршрут для пешего курьера</span><strong class="checkout-route-box__warn">Рекомендуем авто или такси</strong></div>' : '');
+      }
+    } else {
+      routeRowsHtml =
+        '<div class="calc-ledger__row"><span>Время доставки</span><strong>Введите адрес для расчёта</strong></div>';
+    }
+
     ledger.innerHTML =
-      '<div class="calc-ledger__row"><span>Выбранный способ</span><strong>' + escapeHtml(selected.name) + ' · ' + escapeHtml(selected.eta) + '</strong></div>' +
+      routeRowsHtml +
       '<div class="calc-ledger__row"><span>Стоимость доставки</span><strong>' + (deliveryCost > 0 ? formatPrice(deliveryCost) : 'Бесплатно') + '</strong></div>' +
-      '<div class="calc-ledger__row calc-ledger__row--accent"><span>Начислим на карту «ШАХ» (5%)</span><strong>+' + formatPrice(cashback) + '</strong></div>' +
-      '<div class="calc-ledger__row"><span>Можно оплатить бонусами (до 50%)</span><strong>до ' + formatPrice(maxBonusPay) + '</strong></div>' +
+      '<div class="calc-ledger__row"><span>Начислим на карту «ШАХ» (5%)</span><strong>+' + formatPrice(cashback) + ' · до ' + formatPrice(maxBonusPay) + ' бонусами</strong></div>' +
       '<div class="calc-ledger__row"><span>Итого с доставкой</span><strong>' + formatPrice(orderAmt + deliveryCost) + '</strong></div>';
   }
 
@@ -3926,25 +4540,31 @@ a {
     if (!list) return;
     const s = getState();
     const branches = DEFAULTS.branches.filter((b) => s.ui.branchFilter === "all" || b.is24h);
+    const dest = resolveAddressCoordsSync(s.ui.deliveryAddress);
 
-    list.innerHTML = branches.map((b) => (
-      '<div class="branch-row">' +
-        '<div class="branch-row__address">' + escapeHtml(b.address) + '</div>' +
-        '<div class="branch-row__district">' + escapeHtml(b.district) + '</div>' +
-        '<div class="branch-row__hours' + (b.is24h ? ' is-24h' : '') + '">' + escapeHtml(b.hours) + '</div>' +
-        '<div><button type="button" class="btn btn--secondary btn--compact" data-pickup-branch="' + escapeHtml(b.address) + '">Забрать здесь</button></div>' +
-      '</div>'
-    )).join("");
+    list.innerHTML = branches.map((b) => {
+      const distText = dest
+        ? formatKm(Math.max(0.3, haversineKm(b.lat, b.lon, dest.lat, dest.lon) * 1.25)) + " от указанного адреса"
+        : "";
+      const isCurrent = s.ui.selectedBranchId === b.id;
+      return (
+        '<div class="branch-row">' +
+          '<div class="branch-row__address">' + escapeHtml(b.address) +
+            (distText ? '<span class="branch-row__dist">' + escapeHtml(distText) + '</span>' : '') +
+          '</div>' +
+          '<div class="branch-row__district">' + escapeHtml(b.district) + '</div>' +
+          '<div class="branch-row__hours' + (b.is24h ? ' is-24h' : '') + '">' + escapeHtml(b.hours) + '</div>' +
+          '<div><button type="button" class="btn ' + (isCurrent ? 'btn--primary' : 'btn--secondary') + ' btn--compact" data-pickup-branch-id="' + escapeHtml(b.id) + '">' + (isCurrent ? 'Выбран филиал' : 'Выбрать филиал') + '</button></div>' +
+        '</div>'
+      );
+    }).join("");
 
-    list.querySelectorAll("[data-pickup-branch]").forEach((btn) => {
+    list.querySelectorAll("[data-pickup-branch-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const addr = btn.getAttribute("data-pickup-branch");
-        s.ui.selectedBranchAddress = addr;
-        s.ui.selectedDeliveryId = "pickup";
-        renderHeroDelivery();
-        renderDeliveryCalculator();
-        showToast("Выбран самовывоз: " + addr);
-        openCartDrawer();
+        const bId = btn.getAttribute("data-pickup-branch-id");
+        selectDispatchBranch(bId, true);
+        const target = document.getElementById("delivery-bonus");
+        if (target) target.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
@@ -4096,11 +4716,13 @@ a {
       body.innerHTML =
         '<div class="order-success">' +
           '<h3 class="order-success__title">Заказ ' + escapeHtml(ord.id) + ' принят</h3>' +
-          '<p style="margin:0;color:var(--color-text-muted);">Оператор сети «' + escapeHtml(s.siteContent.brandName) + '» уже передаёт заказ в ближайший филиал.</p>' +
+          '<p style="margin:0;color:var(--color-text-muted);">Оператор сети «' + escapeHtml(s.siteContent.brandName) + '» уже передаёт заказ в выбранный филиал.</p>' +
           '<div class="order-success__details">' +
             '<div class="order-success__row"><span>Получатель</span><strong>' + escapeHtml(ord.customerName) + '</strong></div>' +
             '<div class="order-success__row"><span>Телефон</span><strong class="tnum">' + escapeHtml(ord.phone) + '</strong></div>' +
+            (ord.branchAddress ? '<div class="order-success__row"><span>Филиал отправки</span><strong>' + escapeHtml(ord.branchAddress) + '</strong></div>' : '') +
             '<div class="order-success__row"><span>Доставка</span><strong>' + escapeHtml(ord.deliveryName) + ' · ' + escapeHtml(ord.deliveryEta) + '</strong></div>' +
+            (ord.distanceKm ? '<div class="order-success__row"><span>Расстояние и прибытие</span><strong class="tnum">' + formatKm(ord.distanceKm) + (ord.etaClock ? ' · около ' + escapeHtml(ord.etaClock) : '') + '</strong></div>' : '') +
             '<div class="order-success__row"><span>Адрес или филиал</span><strong>' + escapeHtml(ord.address) + '</strong></div>' +
             '<div class="order-success__row"><span>Оплата</span><strong>' + escapeHtml(ord.paymentMethod) + '</strong></div>' +
             '<div class="order-success__row"><span>Итого к оплате</span><strong class="tnum">' + formatPrice(ord.total) + '</strong></div>' +
@@ -4158,30 +4780,38 @@ a {
     const deliveryHtml = s.deliveryOptions.map((opt) => {
       const isSelected = opt.id === totals.delivery.id;
       const priceText = Number(opt.price) > 0 ? formatPrice(opt.price) : "0 ₽";
+      const rOpt = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, opt.id);
+      const liveEta = rOpt.valid
+        ? (opt.id === "pickup" ? rOpt.formattedEta : "~" + rOpt.totalMin + " мин (" + formatKm(rOpt.distanceKm) + ")")
+        : opt.eta;
       return (
         '<label class="delivery-option' + (isSelected ? ' is-selected' : '') + '">' +
           '<input type="radio" name="deliveryOption" value="' + escapeHtml(opt.id) + '"' + (isSelected ? ' checked' : '') + '>' +
           '<span class="delivery-option__info">' +
             '<span class="delivery-option__name">' + escapeHtml(opt.name) + '</span>' +
-            '<span class="delivery-option__desc">' + escapeHtml(opt.eta) + ' · ' + escapeHtml(opt.description) + '</span>' +
+            '<span class="delivery-option__desc" data-checkout-eta="' + escapeHtml(opt.id) + '">' + escapeHtml(liveEta) + ' · ' + escapeHtml(opt.description) + '</span>' +
           '</span>' +
           '<span class="delivery-option__price">' + escapeHtml(priceText) + '</span>' +
         '</label>'
       );
     }).join("");
 
-    const branchOptions = DEFAULTS.branches.map((b) => (
-      '<option value="' + escapeHtml(b.address) + '"' + (s.ui.selectedBranchAddress === b.address ? ' selected' : '') + '>' + escapeHtml(b.address) + ' (' + (b.is24h ? '24/7' : '08:00-22:00') + ')</option>'
+    const branchSelectOptions = DEFAULTS.branches.map((b) => (
+      '<option value="' + escapeHtml(b.id) + '"' + (s.ui.selectedBranchId === b.id ? ' selected' : '') + '>' + escapeHtml(b.address) + ' (' + escapeHtml(b.district) + ', ' + (b.is24h ? '24/7' : '08:00-22:00') + ')</option>'
     )).join("");
 
     const addressFieldHtml = totals.delivery.requiresAddress !== false
       ? '<div class="field">' +
+          '<label for="checkout-from-branch">Филиал отправки «ШАХ»</label>' +
+          '<select id="checkout-from-branch" name="fromBranchId">' + branchSelectOptions + '</select>' +
+        '</div>' +
+        '<div class="field">' +
           '<label for="checkout-address">Адрес доставки (' + escapeHtml(s.siteContent.city) + ') *</label>' +
-          '<input type="text" id="checkout-address" name="address" placeholder="ул. Ярагского, д. 15, кв. 4" required>' +
+          '<input type="text" id="checkout-address" name="address" list="makhachkala-addresses" value="' + escapeHtml(s.ui.deliveryAddress || "") + '" placeholder="ул. Ярагского, д. 15, кв. 4" required>' +
         '</div>'
       : '<div class="field">' +
           '<label for="checkout-branch">Филиал для самовывоза *</label>' +
-          '<select id="checkout-branch" name="branch">' + branchOptions + '</select>' +
+          '<select id="checkout-branch" name="branchId">' + branchSelectOptions + '</select>' +
         '</div>';
 
     body.innerHTML =
@@ -4198,7 +4828,9 @@ a {
         '</label>' +
       '</div>' +
       '<form id="checkout-form" class="form-stack" novalidate>' +
-        '<h3 class="drawer-heading" style="margin-bottom:0;">Данные получателя</h3>' +
+        '<h3 class="drawer-heading" style="margin-bottom:0;">Маршрут и данные получателя</h3>' +
+        addressFieldHtml +
+        '<div class="checkout-route-box" id="checkout-route-box"></div>' +
         '<div class="form-row-2">' +
           '<div class="field">' +
             '<label for="checkout-name">Ваше имя *</label>' +
@@ -4209,7 +4841,6 @@ a {
             '<input type="tel" id="checkout-phone" name="phone" placeholder="+7 (928) 000-00-00" required>' +
           '</div>' +
         '</div>' +
-        addressFieldHtml +
         '<div class="form-row-2">' +
           '<div class="field">' +
             '<label for="checkout-payment">Оплата</label>' +
@@ -4228,7 +4859,7 @@ a {
           '<div class="summary-row"><span>Товары (' + totals.count + ' шт.)</span><strong>' + formatPrice(totals.baseSubtotal) + '</strong></div>' +
           (totals.discountSaving > 0 ? '<div class="summary-row summary-row--saving"><span>Скидка на препараты</span><span>−' + formatPrice(totals.discountSaving) + '</span></div>' : '') +
           (totals.bonusDeduction > 0 ? '<div class="summary-row summary-row--saving"><span>Списание бонусов «ШАХ»</span><span>−' + formatPrice(totals.bonusDeduction) + '</span></div>' : '') +
-          '<div class="summary-row"><span>' + escapeHtml(totals.delivery.name) + ' (' + escapeHtml(totals.delivery.eta) + ')</span><strong>' + (totals.deliveryPrice > 0 ? formatPrice(totals.deliveryPrice) : 'Бесплатно') + '</strong></div>' +
+          '<div class="summary-row"><span id="checkout-summary-deliv">' + escapeHtml(totals.delivery.name) + '</span><strong>' + (totals.deliveryPrice > 0 ? formatPrice(totals.deliveryPrice) : 'Бесплатно') + '</strong></div>' +
           '<div class="summary-row"><span>Начислим бонусов (5%)</span><span>+' + formatPrice(totals.earnedBonus) + '</span></div>' +
           '<div class="summary-row summary-row--total"><span>Итого к оплате</span><span>' + formatPrice(totals.total) + '</span></div>' +
         '</div>' +
@@ -4237,6 +4868,30 @@ a {
       '</form>';
 
     bindImageFallback(body);
+    updateCheckoutRouteUI(true);
+
+    const fromBranchSel = document.getElementById("checkout-from-branch");
+    if (fromBranchSel) {
+      fromBranchSel.addEventListener("change", () => {
+        selectDispatchBranch(fromBranchSel.value, false);
+      });
+    }
+
+    const pickupBranchSel = document.getElementById("checkout-branch");
+    if (pickupBranchSel) {
+      pickupBranchSel.addEventListener("change", () => {
+        selectDispatchBranch(pickupBranchSel.value, false);
+      });
+    }
+
+    const checkoutAddr = document.getElementById("checkout-address");
+    if (checkoutAddr) {
+      checkoutAddr.addEventListener("input", () => {
+        s.ui.deliveryAddress = checkoutAddr.value;
+        updateAllRouteViews(false, true);
+        scheduleOnlineRouteRefinement();
+      });
+    }
 
     const snapshotForm = () => {
       const form = document.getElementById("checkout-form");
@@ -4301,6 +4956,73 @@ a {
     }
   }
 
+  function updateCheckoutRouteUI(skipAddrInput) {
+    const s = getState();
+    const box = document.getElementById("checkout-route-box");
+    const sumDeliv = document.getElementById("checkout-summary-deliv");
+    const fromSel = document.getElementById("checkout-from-branch");
+    const pickSel = document.getElementById("checkout-branch");
+    const addrInput = document.getElementById("checkout-address");
+
+    if (fromSel) fromSel.value = s.ui.selectedBranchId;
+    if (pickSel) pickSel.value = s.ui.selectedBranchId;
+    if (addrInput && !skipAddrInput && document.activeElement !== addrInput) {
+      addrInput.value = s.ui.deliveryAddress || "";
+    }
+
+    // Обновляем точное время в каждой радио-карточке доставки без перерисовки формы
+    s.deliveryOptions.forEach((opt) => {
+      const el = document.querySelector('[data-checkout-eta="' + opt.id + '"]');
+      if (!el) return;
+      const rOpt = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, opt.id);
+      const liveEta = rOpt.valid
+        ? (opt.id === "pickup" ? rOpt.formattedEta : "~" + rOpt.totalMin + " мин (" + formatKm(rOpt.distanceKm) + ")")
+        : opt.eta;
+      el.textContent = liveEta + " · " + opt.description;
+    });
+
+    const delivery = s.deliveryOptions.find((d) => d.id === s.ui.selectedDeliveryId) || s.deliveryOptions[0];
+    const route = calculateRouteFor(s.ui.selectedBranchId, s.ui.deliveryAddress, delivery.id);
+
+    if (sumDeliv) {
+      sumDeliv.textContent = delivery.name + (route.valid ? " (" + route.formattedEta + ")" : " (" + delivery.eta + ")");
+    }
+
+    if (!box) return;
+    if (!route.valid) {
+      box.innerHTML =
+        '<div class="checkout-route-box__main">Укажите адрес для расчёта времени</div>' +
+        '<div class="checkout-route-box__sub">Филиал отправки: ' + escapeHtml(route.branch.address) + '</div>';
+      return;
+    }
+
+    if (delivery.id === "pickup") {
+      box.innerHTML =
+        '<div class="checkout-route-box__main">Готов к выдаче за ' + route.prepMin + ' мин (к ' + route.etaClock + ')</div>' +
+        '<div class="checkout-route-box__sub">' + escapeHtml(route.branch.address) + ' · ~' + route.travelMin + ' мин пешком (' + formatKm(route.distanceKm) + ')</div>';
+      return;
+    }
+
+    let nearestHtml = "";
+    if (route.nearestBranch) {
+      const nb = route.nearestBranch;
+      nearestHtml =
+        '<div>Ближе ' + escapeHtml(nb.branch.address) + ' (' + formatKm(nb.distanceKm) + (nb.savedMin > 0 ? ', быстрее на ' + nb.savedMin + ' мин' : '') + ') ' +
+        '<button type="button" class="route-hint__btn" id="checkout-switch-nearest">Переключить</button></div>';
+    }
+
+    box.innerHTML =
+      '<div class="checkout-route-box__main">Точное время: ' + route.totalMin + ' мин (прибудет около ' + route.etaClock + ')</div>' +
+      '<div class="checkout-route-box__sub">Расстояние: ' + formatKm(route.distanceKm) + ' · В пути: ' + route.travelMin + ' мин · Сборка: ' + route.prepMin + ' мин</div>' +
+      (route.walkWarning ? '<div class="checkout-route-box__warn">Дальний маршрут для пешего курьера, авто или такси приедут намного быстрее.</div>' : '') +
+      nearestHtml;
+
+    const sw = document.getElementById("checkout-switch-nearest");
+    if (sw) {
+      sw.addEventListener("click", () => selectDispatchBranch(route.nearestBranch.branch.id, true));
+    }
+  }
+
   function generateOrderId() {
     let maxNum = 1000;
     getState().orders.forEach((o) => {
@@ -4329,9 +5051,10 @@ a {
     const name = form.customerName ? form.customerName.value.trim() : "";
     const phone = form.phone ? form.phone.value.trim() : "";
     const needsAddress = totals.delivery.requiresAddress !== false;
+    const branchObj = getBranchById(s.ui.selectedBranchId);
     const address = needsAddress
       ? (form.address ? form.address.value.trim() : "")
-      : (form.branch ? form.branch.value : s.ui.selectedBranchAddress);
+      : branchObj.address;
     const paymentMethod = form.paymentMethod ? form.paymentMethod.value : "Картой курьеру";
     const comment = form.comment ? form.comment.value.trim() : "";
 
@@ -4339,14 +5062,23 @@ a {
     if (phone.length < 6) return showErr("Пожалуйста, укажите корректный номер телефона.");
     if (needsAddress && !address) return showErr("Пожалуйста, укажите адрес доставки.");
 
+    if (needsAddress) s.ui.deliveryAddress = address;
+    const route = calculateRouteFor(branchObj.id, address, totals.delivery.id);
+    const computedEta = route.valid
+      ? (totals.delivery.id === "pickup" ? route.formattedEta : route.totalMin + " мин (" + route.travelMin + " мин в пути)")
+      : totals.delivery.eta;
+
     const order = {
       id: generateOrderId(),
       createdAt: formatNow(),
       customerName: name,
       phone,
+      branchAddress: branchObj.address,
       deliveryId: totals.delivery.id,
       deliveryName: totals.delivery.name,
-      deliveryEta: totals.delivery.eta,
+      deliveryEta: computedEta,
+      distanceKm: route.valid ? route.distanceKm : null,
+      etaClock: route.valid ? route.etaClock : "",
       deliveryPrice: totals.deliveryPrice,
       address,
       paymentMethod,
@@ -4385,8 +5117,190 @@ a {
   }
 
   /* ===========================================================
-     4. АДМИН-ПАНЕЛЬ (ТОВАРЫ, ТЕМЫ/ПАЛИТРА, ТЕКСТЫ, ЗАКАЗЫ)
+     4. БЕЗОПАСНОСТЬ И АДМИН-ПАНЕЛЬ
+     (В коде хранится только необратимый 10000-раундовый солёный SHA-256 хеш)
      =========================================================== */
+  const AUTH_SALT = "shakh_mhk_9d4a7c2e8f1b5036";
+  const AUTH_HASH = "3d57002b493476e929e21e76e1390e9a7243976f85710a745976d322e68d45ba";
+  const AUTH_ROUNDS = 10000;
+  const AUTH_SESSION_KEY = "shakh_admin_unlocked_v1";
+  const AUTH_LOCK_KEY = "shakh_admin_lock_v1";
+  const AUTH_OVERRIDE_KEY = "shakh_admin_hash_override_v1";
+
+  let authMemoryUnlocked = false;
+  let pendingAdminTab = "products";
+  let lockInterval = null;
+
+  function utf8ToBytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const enc = unescape(encodeURIComponent(str));
+    const out = [];
+    for (let i = 0; i < enc.length; i++) out.push(enc.charCodeAt(i));
+    return out;
+  }
+
+  function sha256Hex(input) {
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    let H0 = 0x6a09e667, H1 = 0xbb67ae85, H2 = 0x3c6ef372, H3 = 0xa54ff53a;
+    let H4 = 0x510e527f, H5 = 0x9b05688c, H6 = 0x1f83d9ab, H7 = 0x5be0cd19;
+
+    const bytes = utf8ToBytes(input);
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    const hiBits = Math.floor(bitLen / 0x100000000);
+    const loBits = bitLen >>> 0;
+    bytes.push((hiBits >>> 24) & 255, (hiBits >>> 16) & 255, (hiBits >>> 8) & 255, hiBits & 255);
+    bytes.push((loBits >>> 24) & 255, (loBits >>> 16) & 255, (loBits >>> 8) & 255, loBits & 255);
+
+    const W = new Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        const j = off + i * 4;
+        W[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let a = H0, b = H1, c = H2, d = H3, e = H4, f = H5, g = H6, h = H7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      H0 = (H0 + a) >>> 0; H1 = (H1 + b) >>> 0; H2 = (H2 + c) >>> 0; H3 = (H3 + d) >>> 0;
+      H4 = (H4 + e) >>> 0; H5 = (H5 + f) >>> 0; H6 = (H6 + g) >>> 0; H7 = (H7 + h) >>> 0;
+    }
+
+    return [H0, H1, H2, H3, H4, H5, H6, H7].map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  function derivePasswordHash(password, salt, rounds) {
+    const r = rounds || AUTH_ROUNDS;
+    let acc = sha256Hex(salt + ":" + password + ":0");
+    for (let i = 1; i < r; i++) {
+      acc = sha256Hex(acc + ":" + salt + ":" + i);
+    }
+    return acc;
+  }
+
+  function safeEqual(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  function getActiveAuthConfig() {
+    try {
+      const raw = localStorage.getItem(AUTH_OVERRIDE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.salt && parsed.hash) return parsed;
+      }
+    } catch (err) {}
+    return { salt: AUTH_SALT, hash: AUTH_HASH, isCustom: false };
+  }
+
+  function isAdminAuthenticated() {
+    if (authMemoryUnlocked) return true;
+    try {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setAdminAuthenticated(flag) {
+    authMemoryUnlocked = Boolean(flag);
+    try {
+      if (flag) sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+      else sessionStorage.removeItem(AUTH_SESSION_KEY);
+    } catch (err) {}
+  }
+
+  function getLockState() {
+    try {
+      const raw = sessionStorage.getItem(AUTH_LOCK_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (err) {}
+    return { attempts: 0, lockedUntil: 0 };
+  }
+
+  function saveLockState(st) {
+    try {
+      sessionStorage.setItem(AUTH_LOCK_KEY, JSON.stringify(st));
+    } catch (err) {}
+  }
+
+  function updateAuthLockUI() {
+    const errEl = document.getElementById("admin-auth-error");
+    const submitBtn = document.getElementById("admin-auth-submit");
+    const st = getLockState();
+    const remainMs = (st.lockedUntil || 0) - Date.now();
+    if (remainMs > 0) {
+      const sec = Math.ceil(remainMs / 1000);
+      if (errEl) {
+        errEl.textContent = "Слишком много неверных попыток. Повторите через " + sec + " сек.";
+        errEl.hidden = false;
+      }
+      if (submitBtn) submitBtn.disabled = true;
+      return true;
+    }
+    if (submitBtn) submitBtn.disabled = false;
+    if (lockInterval) {
+      clearInterval(lockInterval);
+      lockInterval = null;
+    }
+    return false;
+  }
+
+  function openAdminAuthModal(tab) {
+    pendingAdminTab = tab || "products";
+    const input = document.getElementById("admin-password-input");
+    const errEl = document.getElementById("admin-auth-error");
+    if (input) {
+      input.value = "";
+      input.type = "password";
+    }
+    const tog = document.getElementById("admin-password-toggle");
+    if (tog) tog.textContent = "Показать";
+    if (errEl) errEl.hidden = true;
+    if (updateAuthLockUI() && !lockInterval) {
+      lockInterval = setInterval(updateAuthLockUI, 500);
+    }
+    openOverlay("admin-auth-modal");
+    if (input) setTimeout(() => input.focus(), 40);
+  }
+
+  function logoutAdmin() {
+    setAdminAuthenticated(false);
+    const body = document.getElementById("admin-body");
+    if (body) body.innerHTML = "";
+    closeOverlay("admin-modal");
+    showToast("Вы вышли из админ-панели");
+  }
+
   const COLOR_FIELDS = [
     { key: "primary", label: "Основной цвет бренда" },
     { key: "accent", label: "Акцент (скидки и CTA)" },
@@ -4405,6 +5319,12 @@ a {
   }
 
   function openAdmin(tab) {
+    if (!isAdminAuthenticated()) {
+      const body = document.getElementById("admin-body");
+      if (body) body.innerHTML = "";
+      openAdminAuthModal(tab || "products");
+      return;
+    }
     const s = getState();
     if (tab) s.ui.adminTab = tab;
     updateOrdersBadge();
@@ -4961,7 +5881,56 @@ a {
       '<div class="admin-section">' +
         '<h3 class="admin-section__title">Названия и тарифы курьеров</h3>' +
         '<div class="form-stack">' + deliveryRows + '</div>' +
+      '</div>' +
+      '<div class="admin-section">' +
+        '<h3 class="admin-section__title">Безопасность админ-панели</h3>' +
+        '<p style="margin:0 0 12px;font-size:var(--text-sm);color:var(--color-text-muted);">Пароль не хранится в исходном коде сайта. Здесь можно сменить пароль локально в этом браузере (сохраняется только солёный SHA-256 хеш).</p>' +
+        '<form id="admin-change-pwd-form" class="form-stack">' +
+          '<div class="form-row-2">' +
+            '<div class="field"><label>Текущий пароль</label><input type="password" name="currentPwd" placeholder="Введите текущий пароль" required></div>' +
+            '<div class="field"><label>Новый пароль (от 6 символов)</label><input type="password" name="newPwd" placeholder="Придумайте новый пароль" required></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
+            '<button type="submit" class="btn btn--primary btn--compact">Сменить пароль</button>' +
+            (getActiveAuthConfig().isCustom ? '<button type="button" class="btn btn--secondary btn--compact" id="admin-reset-pwd-btn">Вернуть исходный пароль</button>' : '') +
+          '</div>' +
+        '</form>' +
       '</div>';
+
+    const changePwdForm = document.getElementById("admin-change-pwd-form");
+    if (changePwdForm) {
+      changePwdForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cur = changePwdForm.currentPwd.value;
+        const next = changePwdForm.newPwd.value;
+        const cfg = getActiveAuthConfig();
+        if (!safeEqual(derivePasswordHash(cur, cfg.salt, AUTH_ROUNDS), cfg.hash)) {
+          showToast("Неверный текущий пароль", "danger");
+          return;
+        }
+        if (next.length < 6) {
+          showToast("Новый пароль должен быть не короче 6 символов", "accent");
+          return;
+        }
+        const newSalt = "shakh_u_" + Date.now().toString(16) + Math.random().toString(16).slice(2, 10);
+        const newHash = derivePasswordHash(next, newSalt, AUTH_ROUNDS);
+        try {
+          localStorage.setItem(AUTH_OVERRIDE_KEY, JSON.stringify({ salt: newSalt, hash: newHash, isCustom: true }));
+        } catch (err) {}
+        changePwdForm.reset();
+        renderContentTab(body);
+        showToast("Пароль обновлён (сохранён только хеш)");
+      });
+    }
+
+    const resetPwdBtn = document.getElementById("admin-reset-pwd-btn");
+    if (resetPwdBtn) {
+      resetPwdBtn.addEventListener("click", () => {
+        try { localStorage.removeItem(AUTH_OVERRIDE_KEY); } catch (err) {}
+        renderContentTab(body);
+        showToast("Возвращён исходный пароль администратора");
+      });
+    }
 
     body.querySelectorAll("[data-content-key]").forEach((input) => {
       input.addEventListener("input", () => {
@@ -5006,7 +5975,7 @@ a {
             '</div>' +
             '<div class="order-row__grid">' +
               '<div><strong>' + escapeHtml(ord.customerName) + '</strong><br><span class="tnum">' + escapeHtml(ord.phone) + '</span></div>' +
-              '<div><strong>' + escapeHtml(ord.deliveryName) + '</strong> (' + (Number(ord.deliveryPrice) > 0 ? formatPrice(ord.deliveryPrice) : 'Бесплатно') + ')<br>' + escapeHtml(ord.deliveryEta || '') + '</div>' +
+              '<div><strong>' + escapeHtml(ord.deliveryName) + '</strong> (' + (Number(ord.deliveryPrice) > 0 ? formatPrice(ord.deliveryPrice) : 'Бесплатно') + ')<br>' + escapeHtml(ord.deliveryEta || '') + (ord.distanceKm ? ' · ' + formatKm(ord.distanceKm) : '') + (ord.branchAddress ? '<br><span style="color:var(--color-text-muted);">Из: ' + escapeHtml(ord.branchAddress) + '</span>' : '') + '</div>' +
               '<div>' + escapeHtml(ord.address) + (ord.comment ? '<br><span style="color:var(--color-text-muted);">' + escapeHtml(ord.comment) + '</span>' : '') + '</div>' +
             '</div>' +
             '<div class="order-row__items">' +
@@ -5159,12 +6128,28 @@ a {
       });
     }
 
-    // Калькулятор доставки
+    // Калькулятор доставки и маршрута
+    const calcBranchSel = document.getElementById("calc-branch-select");
+    if (calcBranchSel) {
+      calcBranchSel.addEventListener("change", () => {
+        selectDispatchBranch(calcBranchSel.value, false);
+      });
+    }
+
+    const calcAddrInput = document.getElementById("calc-address-input");
+    if (calcAddrInput) {
+      calcAddrInput.addEventListener("input", () => {
+        getState().ui.deliveryAddress = calcAddrInput.value;
+        updateAllRouteViews(true, false);
+        scheduleOnlineRouteRefinement();
+      });
+    }
+
     const calcRange = document.getElementById("calc-order-range");
     if (calcRange) {
       calcRange.addEventListener("input", () => {
         getState().ui.calcAmount = Number(calcRange.value) || 1500;
-        renderDeliveryCalculator();
+        renderDeliveryCalculator(true);
       });
     }
     const calcOpenCartBtn = document.getElementById("calc-open-cart-btn");
@@ -5185,6 +6170,60 @@ a {
     document.getElementById("open-cart-btn").addEventListener("click", openCartDrawer);
     document.getElementById("open-admin-btn").addEventListener("click", () => openAdmin("products"));
     document.getElementById("footer-admin-btn").addEventListener("click", () => openAdmin("products"));
+
+    // Форма входа в админ-панель и кнопка выхода
+    const authToggle = document.getElementById("admin-password-toggle");
+    const authInput = document.getElementById("admin-password-input");
+    if (authToggle && authInput) {
+      authToggle.addEventListener("click", () => {
+        const show = authInput.type === "password";
+        authInput.type = show ? "text" : "password";
+        authToggle.textContent = show ? "Скрыть" : "Показать";
+      });
+    }
+
+    const authForm = document.getElementById("admin-auth-form");
+    if (authForm) {
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (updateAuthLockUI()) return;
+        const pwd = authInput ? authInput.value : "";
+        const errEl = document.getElementById("admin-auth-error");
+        const cfg = getActiveAuthConfig();
+        const candidateHash = derivePasswordHash(pwd, cfg.salt, AUTH_ROUNDS);
+
+        if (safeEqual(candidateHash, cfg.hash)) {
+          saveLockState({ attempts: 0, lockedUntil: 0 });
+          setAdminAuthenticated(true);
+          closeOverlay("admin-auth-modal");
+          openAdmin(pendingAdminTab);
+          showToast("Доступ к админ-панели открыт");
+        } else {
+          const st = getLockState();
+          st.attempts = (st.attempts || 0) + 1;
+          if (st.attempts >= 5) {
+            st.attempts = 0;
+            st.lockedUntil = Date.now() + 30000;
+            saveLockState(st);
+            updateAuthLockUI();
+            if (!lockInterval) lockInterval = setInterval(updateAuthLockUI, 500);
+          } else {
+            saveLockState(st);
+            if (errEl) {
+              errEl.textContent = "Неверный пароль. Осталось попыток: " + (5 - st.attempts);
+              errEl.hidden = false;
+            }
+          }
+          if (authInput) {
+            authInput.value = "";
+            authInput.focus();
+          }
+        }
+      });
+    }
+
+    const logoutBtn = document.getElementById("admin-logout-btn");
+    if (logoutBtn) logoutBtn.addEventListener("click", logoutAdmin);
 
     // Вкладки админки
     document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
